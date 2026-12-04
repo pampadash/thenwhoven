@@ -12,3 +12,6 @@ test('rejeita caminhos duplicados',()=>assert.throws(()=>createRecord(d,o,[e,e])
 test('rejeita representação JSON alterada',()=>assert.throws(()=>parseRecord(new TextEncoder().encode(JSON.stringify(sample(),null,2)))));
 test('detecta divergência e extra',async()=>{const r=await compareEntries(encodeRecord(sample()),[{...e,sha256:'b'.repeat(64)},{...e,path:'b.txt'}]);assert.deepEqual(r.results.map(x=>x.status),['divergente','extra']);assert.equal(r.temporalStatus,'nao-verificado');});
 test('detecta ausência e correspondência',async()=>{const data=encodeRecord(sample());assert.equal((await compareEntries(data,[])).results[0].status,'ausente');assert.equal((await compareEntries(data,[e])).results[0].status,'correspondente');});
+
+test('rejeita identificadores que não são strings',()=>{const m=sample();assert.throws(()=>encodeRecord({...m,id:[m.id]}));assert.throws(()=>encodeRecord({...m,nonce:[m.nonce]}));});
+test('rejeita BOM antes dos bytes originais',()=>{const bytes=encodeRecord(sample()),withBom=new Uint8Array(bytes.length+3);withBom.set([0xef,0xbb,0xbf]);withBom.set(bytes,3);assert.throws(()=>parseRecord(withBom));});
