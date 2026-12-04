@@ -3,3 +3,5 @@
 - Núcleo experimental SHA-256, manifesto POC, testes e contrato documental.
 - Interface inicial React, temas, manifesto experimental formato 1, registros IndexedDB e comparação/exportação JSON.
 - CI ampliada para teste e build; sem lançamento.
+
+- PDF experimental conforme estrutura documental, exportação ZIP e backup/restauração local; seis testes novos.

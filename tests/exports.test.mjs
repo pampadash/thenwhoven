@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRecord,encodeRecord} from '../src/manifest.mjs';
+import {sha256} from '../src/core.mjs';
+import {encodeBackup,decodeBackup,validateStored} from '../src/backup.mjs';
+import {certificateDefinition} from '../src/certificate.mjs';
+import symbol from '../src/brand-symbol.mjs';
+const enc=new TextEncoder(),dec=new TextDecoder();
+async function sample(){const m=createRecord({name:'Pessoa fictícia',professionalName:'',documentType:'',document:'',contact:'',location:'',relation:''},{title:'Projeto teste',category:'',description:'',statement:'',text:'Exemplo de conteúdo'},[]),b=encodeRecord(m);return {id:m.id,manifest:dec.decode(b),sha256:await sha256(b),title:m.object.title,createdAt:m.declaredAt};}
+test('backup preserva bytes e hash',async()=>{const r=await sample();assert.deepEqual(await decodeBackup(enc.encode(await encodeBackup([r]))),[r]);});
+test('backup rejeita hash divergente',async()=>{const r=await sample();await assert.rejects(validateStored({...r,sha256:'0'.repeat(64)}));});
+test('backup rejeita id divergente',async()=>{const r=await sample();await assert.rejects(validateStored({...r,id:'outro'}));});
+test('backup rejeita duplicata',async()=>{const r=await sample();await assert.rejects(encodeBackup([r,r]));});
+test('backup rederiva metadados e rejeita formato desconhecido',async()=>{const r=await sample();assert.equal((await validateStored({...r,title:'falso'})).title,r.title);await assert.rejects(decodeBackup(enc.encode('{"schema":"outro","records":[]}')));});
+test('definição do PDF contém as oito seções e estado sem comprovação',async()=>{const r=await sample(),d=await certificateDefinition(r,symbol),s=JSON.stringify(d.content);for(let i=1;i<=8;i++)assert.ok(s.includes('0'+i+' |'));assert.ok(s.includes(r.sha256));assert.ok(s.includes('sem prova temporal independente validada'));assert.ok(s.includes('Exemplo de conteúdo'));assert.equal(d.pageSize,'A4');});
