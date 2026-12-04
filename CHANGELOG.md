@@ -5,3 +5,5 @@
 - CI ampliada para teste e build; sem lançamento.
 
 - PDF experimental conforme estrutura documental, exportação ZIP e backup/restauração local; seis testes novos.
+
+- Leitura de ZIP STORE com limites e CRC, solicitação RFC 3161 experimental e conferência de cabeçalho OTS; sem validação temporal automática.

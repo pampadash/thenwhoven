@@ -7,3 +7,5 @@ Notion: https://app.notion.com/p/42c272055e2281f0b2f0ffb7847dbea5
 B03 revisão: CI do commit 45f456e (run 47411533943) job validate concluído com sucesso, incluindo npm install e npm run validate. Reforço posterior rejeita UUID/nonce não textuais e BOM UTF-8; adiciona dois testes. CI do reforço a verificar.
 
 B03 CI d8d6bc5 concluída success. B04: PDF experimental (pdfmake, Roboto provisória, SVG local), ZIP exportação sem originais/provas, backup JSON validado e restauração atômica sem sobrescrita, UI de exportação/restauração. Seis testes novos; CI a confirmar. Leitura ZIP arbitrária, validação de renderização, navegador, provas temporais, streaming, lockfile, SEO/jurídicos e gate visual ainda pendentes. Referência docs/exportacoes.md. Nenhum deploy.
+
+B04 CI 9951ef0 completed/success. B05: leitura restrita ZIP STORE, inventário e comparação de originais; solicitação RFC3161 exportável, tentativa explícita FreeTSA não verificada; OTS manual via site oficial e comparação de cabeçalho. Provas não persistidas/validadas, CORS real e OTS integrado pendentes; sete testes adicionais, CI a confirmar. Sem deploy.
