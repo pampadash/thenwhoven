@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {sha256,describeFile,createManifest,encodeManifest,parseManifest,verifyEvidence,MAX_BUFFER_BYTES} from '../src/core.mjs';
+const b = s => new TextEncoder().encode(s);
+const sample = async () => createManifest('Exemplo fictício',await Promise.all([describeFile('b.txt',b('b')),describeFile('a.txt',b('a'))]));
+test('SHA-256 vetor conhecido abc',async()=>assert.equal(await sha256(b('abc')),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'));
+test('SHA-256 arquivo vazio',async()=>assert.equal(await sha256(b('')),'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'));
+test('manifesto determinístico e ordem de caminhos',async()=>{const m=await sample();assert.deepEqual(encodeManifest(m),encodeManifest({...m,evidence:[...m.evidence].reverse()}));assert.deepEqual(parseManifest(encodeManifest(m)),m);});
+test('compromissos distintos por nonce',async()=>assert.notEqual((await sample()).nonce,(await sample()).nonce));
+test('alterar título muda hash do manifesto',async()=>{const m=await sample();assert.notEqual(await sha256(encodeManifest(m)),await sha256(encodeManifest({...m,title:'Outro'})));});
+test('recusa caminhos perigosos',async()=>{for(const p of ['../a','/a','a/../b','C:/x','a\\b','a//b'])await assert.rejects(describeFile(p,b('x')));});
+test('recusa caminhos duplicados',async()=>{const m=await sample();assert.throws(()=>encodeManifest({...m,evidence:[m.evidence[0],m.evidence[0]]}));});
+test('recusa hash e tamanho inválidos',async()=>{const m=await sample();for(const e of [{...m.evidence[0],size:-1},{...m.evidence[0],sha256:'falso'}])assert.throws(()=>encodeManifest({...m,evidence:[e]}));});
+test('recusa JSON reformatado ou ambíguo',async()=>{const m=await sample();assert.throws(()=>parseManifest(b(JSON.stringify(m,null,2))));const s=new TextDecoder().decode(encodeManifest(m));assert.throws(()=>parseManifest(b(s.replace('{','{"title":"outro",'))));});
+test('verificação completa com todos os originais',async()=>{const m=await sample();const r=await verifyEvidence(encodeManifest(m),[{path:'a.txt',data:b('a')},{path:'b.txt',data:b('b')}]);assert.deepEqual(r.results.map(x=>x.status),['correspondente','correspondente']);assert.equal(r.temporalStatus,'nao-verificado');});
+test('detecta divergência, ausente e extra',async()=>{const r=await verifyEvidence(encodeManifest(await sample()),[{path:'a.txt',data:b('x')},{path:'c.txt',data:b('c')}]);assert.deepEqual(r.results.map(x=>x.status),['divergente','extra','ausente']);});
+test('recusa arquivos submetidos duplicados',async()=>{const m=await sample();await assert.rejects(verifyEvidence(encodeManifest(m),[{path:'a.txt',data:b('a')},{path:'a.txt',data:b('a')}]))});
+test('limite de memória experimental',async()=>await assert.rejects(sha256(new Uint8Array(MAX_BUFFER_BYTES+1)),RangeError));
