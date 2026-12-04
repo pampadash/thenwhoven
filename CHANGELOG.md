@@ -15,3 +15,5 @@
 - Minutas de termos, privacidade e cookies, navegação institucional e SEO provisório com bloqueio de indexação.
 
 - Favicon e cor do navegador adaptativos; variantes de prévia e endereços estáticos de compartilhamento por tema.
+
+- Geração de PNGs OG no build e seleção de link pelo tema resolvido, sem publicar automaticamente.
