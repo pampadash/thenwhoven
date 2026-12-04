@@ -1,6 +1,5 @@
 # Changelog
-
 ## [0.1.0] — Em desenvolvimento
-- Núcleo experimental de integridade, manifesto e comparação de evidências.
-- Identidade oficial e contrato de reprodução do certificado personalizado.
-- Testes iniciais e CI do núcleo; sem lançamento.
+- Núcleo experimental SHA-256, manifesto POC, testes e contrato documental.
+- Interface inicial React, temas, manifesto experimental formato 1, registros IndexedDB e comparação/exportação JSON.
+- CI ampliada para teste e build; sem lançamento.

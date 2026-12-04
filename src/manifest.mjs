@@ -1,0 +1,22 @@
+import {sha256,describeFile,MAX_FILES,MAX_BUFFER_BYTES,MAX_MANIFEST_BYTES} from './core.mjs';
+const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
+const HEX=/^[0-9a-f]{64}$/;
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+export const SCHEMA='thenwhoven-manifest/1';
+function str(v,limit,required=false){if(typeof v!=='string'||v.length>limit||(required&&!v.trim()))throw new Error('Campo textual inválido.');return v;}
+function utc(v){if(typeof v!=='string'||!Number.isFinite(Date.parse(v))||new Date(v).toISOString()!==v)throw new Error('Data inválida.');return v;}
+function pathOf(v){str(v,1024,true);if(/[\\:\u0000-\u001f\u007f]/u.test(v)||v.split('/').some(s=>!s||s==='.'||s==='..'))throw new Error('Caminho inválido.');return v;}
+function entries(list){if(!Array.isArray(list)||list.length>MAX_FILES)throw new Error('Quantidade de evidências inválida.');const seen=new Set();return list.map(e=>{const path=pathOf(e.path);if(seen.has(path))throw new Error('Caminho duplicado: '+path);seen.add(path);if(!Number.isSafeInteger(e.size)||e.size<0||e.size>MAX_BUFFER_BYTES||typeof e.sha256!=='string'||!HEX.test(e.sha256))throw new Error('Evidência inválida.');return {path,size:e.size,type:str(e.type,255),sha256:e.sha256,description:str(e.description,2000)};}).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);}
+export function normalize(m){
+ if(!m||m.schema!==SCHEMA||!UUID.test(m.id)||!HEX.test(m.nonce)||m.revision!==1)throw new Error('Formato ou identificação inválidos.');
+ const d=m.declarant,o=m.object;if(!d||!o)throw new Error('Dados obrigatórios ausentes.');
+ const declarant={name:str(d.name,300,true),professionalName:str(d.professionalName,300),documentType:str(d.documentType,100),document:str(d.document,120),contact:str(d.contact,300),location:str(d.location,300),relation:str(d.relation,300)};
+ const object={title:str(o.title,500,true),category:str(o.category,200),description:str(o.description,10000),statement:str(o.statement,10000),text:str(o.text,100000)};
+ const evidence=entries(m.evidence);if(!evidence.length&&!object.text.trim())throw new Error('Adicione arquivos ou conteúdo textual.');
+ return {schema:SCHEMA,id:m.id,revision:1,nonce:m.nonce,declaredAt:utc(m.declaredAt),declarant,object,evidence,notes:str(m.notes,10000)};
+}
+export function createRecord(declarant,object,evidence,notes=''){return normalize({schema:SCHEMA,id:crypto.randomUUID(),revision:1,nonce:Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join(''),declaredAt:new Date().toISOString(),declarant,object,evidence,notes});}
+export function encodeRecord(m){const data=enc.encode(JSON.stringify(normalize(m)));if(data.byteLength>MAX_MANIFEST_BYTES)throw new Error('Manifesto muito grande.');return data;}
+export function parseRecord(data){if(!(data instanceof Uint8Array)||data.byteLength>MAX_MANIFEST_BYTES)throw new Error('Manifesto inválido.');const text=dec.decode(data),m=normalize(JSON.parse(text));if(text!==dec.decode(encodeRecord(m)))throw new Error('Manifesto não corresponde à representação original do formato 1.');return m;}
+export async function inspectFile(file){if(file.size>MAX_BUFFER_BYTES)throw new Error('Arquivo excede 32 MiB nesta versão experimental: '+file.name);const entry=await describeFile(file.webkitRelativePath||file.name,new Uint8Array(await file.arrayBuffer()));return {...entry,type:file.type||'',description:''};}
+export async function compareEntries(data,provided){const manifest=parseRecord(data),actual=entries(provided),expected=new Map(manifest.evidence.map(e=>[e.path,e])),seen=new Set();const results=actual.map(e=>{seen.add(e.path);const x=expected.get(e.path);return {path:e.path,status:!x?'extra':x.sha256===e.sha256&&x.size===e.size?'correspondente':'divergente'};});for(const e of manifest.evidence)if(!seen.has(e.path))results.push({path:e.path,status:'ausente'});return {manifestSha256:await sha256(data),results,temporalStatus:'nao-verificado',identityStatus:'nao-verificada'};}

@@ -1,4 +1,4 @@
-name: Testes do núcleo
+name: Validação experimental
 on:
   push:
     branches: [main, 'feat/**', 'fix/**']
@@ -10,12 +10,13 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  test:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm test
+      - run: npm install --ignore-scripts --no-audit --no-fund --package-lock=false
+      - run: npm run validate
