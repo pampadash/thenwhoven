@@ -1,6 +1,7 @@
 // Subconjunto ZIP STORE: não executa, extrai para disco ou descomprime conteúdo.
 import {MAX_BUFFER_BYTES,MAX_MANIFEST_BYTES,sha256} from './core.mjs';
 import {parseRecord,compareEntries} from './manifest.mjs';
+import {createArtifact,proofPath,artifactLabel} from './proofs.mjs';
 export const PACKAGE_LIMIT=64*1024*1024;
 const decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});
 const table=Uint32Array.from({length:256},(_,i)=>{let x=i;for(let j=0;j<8;j++)x=x&1?0xedb88320^(x>>>1):x>>>1;return x>>>0;});
@@ -35,11 +36,12 @@ export async function inspectPackage(bytes,external=[]){
  const zip=readStoredZip(bytes),manifest=zip.get('manifesto.json');
  if(!manifest||manifest.length>MAX_MANIFEST_BYTES)throw new Error('Manifesto obrigatório ausente ou excede limite.');
  parseRecord(manifest);
- const provided=[...external],inventory=[];
+ const provided=[...external],inventory=[],digest=await sha256(manifest);
  for(const [name,data] of zip){
   if(name.startsWith('evidencias/')){provided.push({path:name.slice(11),size:data.length,sha256:await sha256(data),type:'',description:''});inventory.push({name,state:'evidência analisada'});}
   else if(name==='manifesto.json')inventory.push({name,state:'estrutura do manifesto válida'});
   else if(name==='certificado.pdf')inventory.push({name,state:data.length>=5&&String.fromCharCode(...data.subarray(0,5))==='%PDF-'?'cabeçalho PDF presente; conteúdo não verificado':'cabeçalho PDF divergente'});
+  else if(/^provas\/[0-9a-f]{64}\.(ots|tsq|tsr)$/.test(name)){try{const a=await createArtifact(name.split('.').pop(),data,digest);inventory.push({name,state:proofPath(a)===name?artifactLabel(a.kind):'hash do anexo divergente'});}catch(e){inventory.push({name,state:'anexo divergente ou não reconhecido'});}}
   else inventory.push({name,state:'presente; conteúdo não verificado'});
  }
  for(const name of ['certificado.pdf','LEIA-ME.txt'])if(!zip.has(name))inventory.push({name,state:'ausente'});

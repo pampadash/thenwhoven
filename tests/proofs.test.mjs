@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createArtifact,artifactBytes,mergeArtifacts,normalizeArtifacts,proofPath} from '../src/proofs.mjs';
+import {makeTimestampQuery} from '../src/temporal.mjs';
+import {createRecord,encodeRecord} from '../src/manifest.mjs';
+import {sha256} from '../src/core.mjs';
+import {encodeBackup,decodeBackup} from '../src/backup.mjs';
+import {createPackage} from '../src/export.mjs';
+import {inspectPackage,readStoredZip} from '../src/package-reader.mjs';
+const enc=new TextEncoder(),dec=new TextDecoder(),hash='ab'.repeat(32),prefix='004f70656e54696d657374616d7073000050726f6f6600bf89e2e884e892940108';
+const ots=h=>new Uint8Array(Buffer.from(prefix+h+'00','hex'));
+const record=async()=>{const data=enc.encode('original'),m=createRecord({name:'Teste',professionalName:'',documentType:'',document:'',contact:'',location:'',relation:''},{title:'Teste',category:'',description:'',statement:'',text:''},[{path:'a.txt',size:data.length,type:'',sha256:await sha256(data),description:''}]),b=encodeRecord(m);return {id:m.id,manifest:dec.decode(b),sha256:await sha256(b),title:m.object.title,createdAt:m.declaredAt};};
+test('anexo OTS preserva bytes, rejeita digest divergente',async()=>{const a=await createArtifact('ots',ots(hash),hash);assert.deepEqual(artifactBytes(a),ots(hash));await assert.rejects(createArtifact('ots',ots('cd'.repeat(32)),hash));});
+test('TSQ exige imprint e DER canônicos',async()=>{const q=makeTimestampQuery(hash,new Uint8Array(16).fill(128));const a=await createArtifact('tsq',q,hash);assert.deepEqual(artifactBytes(a),q);await assert.rejects(createArtifact('tsq',q,'cd'.repeat(32)));});
+test('TSR permanece anexo não verificado e hash adulterado é rejeitado',async()=>{const a=await createArtifact('tsr',Uint8Array.of(48,0),hash);await assert.rejects(normalizeArtifacts([{...a,sha256:'0'.repeat(64)}],hash));assert.deepEqual(mergeArtifacts([a],[a]),[a]);});
+test('backup preserva anexos sem alterar manifesto',async()=>{const r=await record(),a=await createArtifact('ots',ots(r.sha256),r.sha256),b=await encodeBackup([{...r,artifacts:[a]}]),restored=await decodeBackup(enc.encode(b));assert.equal(restored[0].manifest,r.manifest);assert.deepEqual(restored[0].artifacts,[a]);});
+test('pacote inclui prova e original correspondente sem validar data',async()=>{const r=await record(),a=await createArtifact('ots',ots(r.sha256),r.sha256),z=await createPackage({...r,artifacts:[a]},[new File(['original'],'a.txt')]),entries=readStoredZip(z);assert.deepEqual(entries.get(proofPath(a)),artifactBytes(a));const report=await inspectPackage(z);assert.equal(report.results[0].status,'correspondente');assert.equal(report.temporalStatus,'nao-verificado');assert.ok(report.inventory.find(x=>x.name===proofPath(a)).state.includes('não verificada'));});
+test('recusa original divergente mesmo com tamanho igual',async()=>{const r=await record();await assert.rejects(createPackage(r,[new File(['alterado'],'a.txt')]));});

@@ -1,5 +1,6 @@
 import {validateStored} from './backup.mjs';
 import {parseRecord} from './manifest.mjs';
+import {artifactLabel,proofPath} from './proofs.mjs';
 const enc=new TextEncoder();
 const ink='#18181A',muted='#606168';
 const txt=(text,extra={})=>({text:String(text),...extra});
@@ -39,9 +40,10 @@ export async function certificateDefinition(record,symbol,emittedAt=new Date().t
  section('06 | Manifesto e provas temporais'),
  field('MANIFESTO ASSOCIADO','manifesto.json'),field('HASH SHA-256 DO MANIFESTO',r.sha256),
  field('ESTADO DE VERIFICAÇÃO',status),
+ ...(r.artifacts??[]).flatMap(a=>[field('MÉTODO / ESTADO',artifactLabel(a.kind)),field('ARQUIVO DE PROVA / REFERÊNCIA',proofPath(a))]),
  section('07 | Como verificar'),
  txt('1. Preserve o manifesto e os arquivos de prova originais. 2. Abra a área de verificação do THENWHOVEN e forneça os arquivos correspondentes. 3. Compare os hashes e consulte o estado de cada prova temporal.'),
- field('ARQUIVOS ASSOCIADOS','manifesto.json · certificado.pdf'),
+ field('ARQUIVOS ASSOCIADOS',joined('manifesto.json','certificado.pdf',...(r.artifacts??[]).map(proofPath))),
  section('08 | Observações e limites'),
  m.notes?txt(m.notes):null,
  txt('Este documento é um registro particular de evidências digitais. Os hashes permitem comparar conteúdos; as provas temporais validadas demonstram existência até a referência indicada, conforme o método utilizado. O registro não comprova, por si só, autoria, identidade, titularidade, veracidade das declarações ou registro oficial de propriedade intelectual. Não equivale automaticamente à certificação ICP-Brasil. A prova do manifesto não autentica, por si só, todos os bytes deste PDF.',{fontSize:8.2,color:muted,margin:[0,8,0,6]}),

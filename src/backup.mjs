@@ -1,12 +1,14 @@
 import {sha256} from './core.mjs';
 import {parseRecord} from './manifest.mjs';
+import {normalizeArtifacts} from './proofs.mjs';
 const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
 export const BACKUP_LIMIT=16*1024*1024;
 export async function validateStored(r){
  if(!r||typeof r.manifest!=='string'||typeof r.sha256!=='string')throw new Error('Registro inválido.');
  const bytes=enc.encode(r.manifest),m=parseRecord(bytes),hash=await sha256(bytes);
  if(hash!==r.sha256||m.id!==r.id)throw new Error('Hash ou identificador do registro divergente.');
- return {id:m.id,manifest:r.manifest,sha256:hash,title:m.object.title,createdAt:m.declaredAt};
+ const artifacts=await normalizeArtifacts(r.artifacts,hash);
+ return {id:m.id,manifest:r.manifest,sha256:hash,title:m.object.title,createdAt:m.declaredAt,...(artifacts.length?{artifacts}:{})};
 }
 export async function encodeBackup(records){
  if(!Array.isArray(records)||records.length>1000)throw new Error('Limite de 1000 registros por backup.');
