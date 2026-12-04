@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {hashBlob,CHUNK_BYTES,MAX_EVIDENCE_BYTES} from '../src/file-hash.mjs';
+import {inspectFile,createRecord,encodeRecord,parseRecord,compareEntries} from '../src/manifest.mjs';
+const d={name:'Teste',professionalName:'',documentType:'',document:'',contact:'',location:'',relation:''},o={title:'Teste',category:'',description:'',statement:'',text:''};
+test('SHA-256 incremental equivale ao Node crypto, inclusive arquivo vazio',async()=>{for(const data of [Buffer.alloc(0),Buffer.from('abc'),Buffer.alloc(CHUNK_BYTES+17,0x9a)])assert.equal(await hashBlob(new Blob([data])),createHash('sha256').update(data).digest('hex'));});
+test('lê em blocos limitados, nunca carrega arquivo inteiro',async()=>{const size=33*1024*1024+13,expected=createHash('sha256'),chunk=new Uint8Array(CHUNK_BYTES).fill(0x5a);let end=0;const blob={size,slice(a,b){assert.equal(a,end);assert.ok(b-a<=CHUNK_BYTES);end=b;return new Blob([chunk.subarray(0,b-a)]);}};for(let n=0;n<size;n+=CHUNK_BYTES)expected.update(chunk.subarray(0,Math.min(CHUNK_BYTES,size-n)));assert.equal(await hashBlob(blob),expected.digest('hex'));assert.equal(end,size);});
+test('limite de arquivo e leitura incompleta são rejeitados',async()=>{await assert.rejects(hashBlob({size:MAX_EVIDENCE_BYTES+1,slice(){throw new Error('Não deve ler');}}));await assert.rejects(hashBlob({size:1,slice(){return new Blob([]);}}));});
+test('manifesto formato 1 aceita metadados de arquivo maior que 32 MiB sem alterar representações antigas',async()=>{const size=100*1024*1024,file={name:'grande.bin',size,type:'',webkitRelativePath:''};const e=await inspectFile(file,async()=> 'ab'.repeat(32));assert.equal(e.size,size);const bytes=encodeRecord(createRecord(d,o,[e]));assert.equal(parseRecord(bytes).evidence[0].size,size);assert.equal((await compareEntries(bytes,[e])).results[0].status,'correspondente');});

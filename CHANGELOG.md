@@ -9,3 +9,5 @@
 - Leitura de ZIP STORE com limites e CRC, solicitação RFC 3161 experimental e conferência de cabeçalho OTS; sem validação temporal automática.
 
 - Persistência e portabilidade de anexos temporais não verificados e inclusão opcional dos originais revalidados no pacote ZIP.
+
+- Processamento SHA-256 incremental em Worker e verificação independente RFC 3161 via OpenSSL; quatro testes de streaming.
