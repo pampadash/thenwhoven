@@ -21,3 +21,5 @@ CI 47415184052: logs confirmam 47/47 testes aprovados, mas typecheck falhou TS23
 CI 47415470414: 48/48 testes aprovados (incluindo TSA fictícia), typecheck falhou na passagem Blob para File (TS2345). Corrigidos tipos do Worker e cliente para Blob, compatível com leitura incremental; sem mudança na lógica de manifesto. CI do novo head a verificar.
 
 B07 encerrado: CI 47415604255 completed/success, logs 48/48, typecheck e build aprovados. B08: minutas legais estáticas e SEO provisório, links no rodapé, tema compartilhado e testes de contrato. Domínio, identificação do controlador, contato, bases legais/transferências, revisão de políticas e configuração real obrigatórios antes da publicação. Não liberar indexação agora. CI B08 pendente. Sem deploy.
+
+B08 CI 47416302205 completed/success, logs 51/51. B09: pedido explícito de favicon e OG adaptados ao tema; favicon dinâmico e theme-color em todas páginas, variantes SVG 1200x630 e rotas estáticas de compartilhamento claro/escuro. PNG/JPEG e OG absoluto aguardam origem HTTPS e homologação. Sem dados privados em URLs; 3 testes novos. CI a confirmar. Sem deploy.
