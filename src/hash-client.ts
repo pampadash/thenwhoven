@@ -1,5 +1,5 @@
 import {MAX_EVIDENCE_BYTES} from './file-hash.mjs';
-export function hashInWorker(file:File,progress:(done:number,total:number)=>void):Promise<string>{
+export function hashInWorker(file:Blob,progress:(done:number,total:number)=>void):Promise<string>{
  if(file.size>MAX_EVIDENCE_BYTES)return Promise.reject(new Error('Arquivo acima de 2 GiB.'));
  return new Promise((resolve,reject)=>{
   const worker=new Worker(new URL('./hash.worker.ts',import.meta.url),{type:'module'});

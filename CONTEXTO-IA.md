@@ -17,3 +17,5 @@ B06 CI f252ebd completed/success. B07: SHA-256 incremental @noble/hashes 2.4.0, 
 B07 revisão: OpenSSL 3.5.5 local rejeitou -no-CApath/-no-CAstore; corrigido para CAfile/CAstore explícitos e CApath vazio temporário. Comando real em fixture sintética validou resposta e rejeitou solicitação divergente. Adicionado teste E2E do CLI com TSA fictícia e rejeição de nonce/imprint divergentes. CI do head ainda a conferir; nenhuma prova de serviço externo real obtida.
 
 CI 47415184052: logs confirmam 47/47 testes aprovados, mas typecheck falhou TS2345 no callback de progresso do Worker. Corrigida assinatura do callback, sem suprimir erro; nova CI necessária.
+
+CI 47415470414: 48/48 testes aprovados (incluindo TSA fictícia), typecheck falhou na passagem Blob para File (TS2345). Corrigidos tipos do Worker e cliente para Blob, compatível com leitura incremental; sem mudança na lógica de manifesto. CI do novo head a verificar.
