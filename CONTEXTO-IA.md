@@ -19,3 +19,5 @@ B07 revisão: OpenSSL 3.5.5 local rejeitou -no-CApath/-no-CAstore; corrigido par
 CI 47415184052: logs confirmam 47/47 testes aprovados, mas typecheck falhou TS2345 no callback de progresso do Worker. Corrigida assinatura do callback, sem suprimir erro; nova CI necessária.
 
 CI 47415470414: 48/48 testes aprovados (incluindo TSA fictícia), typecheck falhou na passagem Blob para File (TS2345). Corrigidos tipos do Worker e cliente para Blob, compatível com leitura incremental; sem mudança na lógica de manifesto. CI do novo head a verificar.
+
+B07 encerrado: CI 47415604255 completed/success, logs 48/48, typecheck e build aprovados. B08: minutas legais estáticas e SEO provisório, links no rodapé, tema compartilhado e testes de contrato. Domínio, identificação do controlador, contato, bases legais/transferências, revisão de políticas e configuração real obrigatórios antes da publicação. Não liberar indexação agora. CI B08 pendente. Sem deploy.

@@ -11,3 +11,5 @@
 - Persistência e portabilidade de anexos temporais não verificados e inclusão opcional dos originais revalidados no pacote ZIP.
 
 - Processamento SHA-256 incremental em Worker e verificação independente RFC 3161 via OpenSSL; quatro testes de streaming.
+
+- Minutas de termos, privacidade e cookies, navegação institucional e SEO provisório com bloqueio de indexação.

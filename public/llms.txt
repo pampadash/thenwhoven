@@ -1,0 +1,10 @@
+# THENWHOVEN
+
+> Ferramenta local-first para registro e comparação de evidências digitais.
+
+Em desenvolvimento, não publicada. Não é autoridade certificadora, registro oficial de propriedade intelectual ou comprovação automática de autoria. Provas temporais exigem validação independente. Nenhum manifesto privado é disponibilizado para indexação.
+
+## Documentos
+- [Termos de uso](/termos/): minuta.
+- [Política de privacidade](/privacidade/): minuta.
+- [Aviso de cookies e armazenamento local](/cookies/): minuta.
