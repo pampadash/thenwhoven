@@ -1,3 +1,4 @@
+import {publicVerifierAddress} from './public-origin.mjs';
 import {VERSION_LABEL} from './version.mjs';
 import {validateStored} from './backup.mjs';
 import {parseRecord} from './manifest.mjs';
@@ -53,7 +54,7 @@ export async function certificateDefinition(record,symbol,emittedAt=new Date().t
  ...(!(r.artifacts??[]).length?[txt('Nenhum anexo temporal arquivado.',{color:muted,fontSize:8.2})]:[]),
  section('07 | Como verificar'),
  txt('1. Preserve o manifesto e os arquivos de prova originais. 2. Abra a área de verificação do THENWHOVEN e forneça os arquivos correspondentes. 3. Compare os hashes e consulte o estado de cada prova temporal.'),
- field('ENDEREÇO DO VERIFICADOR','Área Verificar do THENWHOVEN (endereço público ainda não definido).'),
+ field('ENDEREÇO DO VERIFICADOR',publicVerifierAddress(context.origin)?publicVerifierAddress(context.origin)+' — área Verificar':'Área Verificar do THENWHOVEN (endereço público ainda não definido).'),
  field('ARQUIVOS ASSOCIADOS',joined(manifestName,pdfName,...(r.artifacts??[]).map(attachmentName))),
  section('08 | Observações e limites'),
  m.notes?txt(m.notes):null,

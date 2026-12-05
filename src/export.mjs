@@ -1,3 +1,4 @@
+import {canonicalVerifierAddress} from './public-origin.mjs';
 import {VERSION_LABEL} from './version.mjs';
 import {certificateDefinition} from './certificate.mjs';
 import {validateStored} from './backup.mjs';
@@ -11,7 +12,7 @@ export async function renderCertificate(record,context={packaged:false}){
  const [pdfModule,fontModule]=await Promise.all([import('pdfmake/build/pdfmake.js'),import('pdfmake/build/vfs_fonts.js')]);
  const pdf=pdfModule.default??pdfModule,fonts=fontModule.default??fontModule;
  pdf.addVirtualFileSystem(fonts);
- const definition=await certificateDefinition(record,symbol,new Date().toISOString(),context);
+ const definition=await certificateDefinition(record,symbol,new Date().toISOString(),{...context,origin:canonicalVerifierAddress()});
  return new Uint8Array(await pdf.createPdf(definition).getBuffer());
 }
 export async function createPackage(record,originals=[]){
