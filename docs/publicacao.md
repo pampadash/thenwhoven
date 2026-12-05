@@ -37,3 +37,5 @@ Usuário aprova estética e envia recortes do seletor de tema e rodapé. Ajuste 
 
 ## B15 — Homologação e bloqueios finais
 CI 47559118461 aprovada (78/78 + 13/13; zero pendências de avisos; 103608 bytes gzip). Artefato 15949361357 validado, PDF 6 páginas A4 e 32 evidências, auditoria zero vulnerabilidades conhecidas. Corrigida referência pública do verificador no PDF via canonical do build, sem inventar URL. Ver docs/release-1.0.0.md para configuração, bases jurídicas propostas e gates. Estética encerrada. Sem autorização para tornar minutas vigentes ou criar tag; origem/quota/DPA dependem da conta Eurobase, sem conector disponível. Sem deploy.
+
+B15.1: CI 47559555588 success, 79/79 + 13/13. Documentação Eurobase Containers confirma Build command único npm run <script>; adicionado npm run build:release com gate e orçamento. Instalação gerenciada pelo buildpack (não pressupor campo Install command). Usuário exige sincronização local anterior à publicação. Nenhum deploy, tag ou merge nesta rodada.

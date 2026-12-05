@@ -57,3 +57,5 @@
 - Versionamento verificável das dependências e instalação reproduzível com npm ci; aviso original canvas.
 
 - Acabamento final de tema e rodapé, versão centralizada, OG vetorial com fonte local, avisos revisados e teste multipágina.
+
+- Script único de build de publicação compatível com Eurobase e roteiro de sincronização local.

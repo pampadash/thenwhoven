@@ -21,7 +21,8 @@
     "prebuild": "node scripts/prepare-brand-fonts.mjs",
     "check:build": "node scripts/check-build.mjs",
     "check:release": "node scripts/check-build.mjs --release",
-    "check:performance": "node scripts/check-initial-load.mjs"
+    "check:performance": "node scripts/check-initial-load.mjs",
+    "build:release": "npm run build && npm run check:release && npm run check:performance"
   },
   "dependencies": {
     "react": "19.0.0",
