@@ -23,3 +23,5 @@
 - Inspeção documental local de ocorrências textuais do PDF frente ao manifesto; diagnóstico de dependências B10 revisado.
 
 - Diagnóstico explícito de interoperabilidade FreeTSA com fixture sintética, certificados conferidos e verificação independente OpenSSL.
+
+- Refinamento visual monocromático, tipografia local, hero editorial animada, responsividade e capturas de homologação.

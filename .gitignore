@@ -5,3 +5,9 @@ dist/
 !.env.example
 coverage/
 *.log
+
+/public/brand/fonts/
+/test-results/
+/playwright-report/
+/diagnostico-temporal/
+/npm-audit.json

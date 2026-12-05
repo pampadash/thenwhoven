@@ -4,3 +4,5 @@
 
 /* As prévias têm paleta própria e não devem ser invertidas pelo tema do visitante. */
 .og-preview{filter:none!important} .share-current{margin:12px 0}
+
+@font-face{font-family:'Inter Variable';src:url('/brand/fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}@font-face{font-family:Anton;src:url('/brand/fonts/anton.woff2') format('woff2');font-weight:400;font-display:swap}:root{font-family:'Inter Variable',Inter,system-ui,sans-serif}header .brand,footer>strong{font-family:Anton,'Inter Variable',sans-serif;font-weight:400;letter-spacing:.045em;font-size:21px}header nav{background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(18px)}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
