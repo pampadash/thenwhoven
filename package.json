@@ -15,7 +15,8 @@
     "preview": "vite preview",
     "validate": "npm test && npm run build",
     "verify:tsa": "node scripts/verify-tsa.mjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "probe:freetsa": "node scripts/probe-freetsa.mjs"
   },
   "dependencies": {
     "react": "19.0.0",

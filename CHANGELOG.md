@@ -21,3 +21,5 @@
 - Atualização de segurança do Vite e testes E2E Chromium dos fluxos de registro, exportação, verificação, backup e temas.
 
 - Inspeção documental local de ocorrências textuais do PDF frente ao manifesto; diagnóstico de dependências B10 revisado.
+
+- Diagnóstico explícito de interoperabilidade FreeTSA com fixture sintética, certificados conferidos e verificação independente OpenSSL.
