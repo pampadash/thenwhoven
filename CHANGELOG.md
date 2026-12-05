@@ -31,3 +31,5 @@
 - Preparação de avisos de terceiros, cabeçalhos de segurança e gate técnico de publicação.
 
 - Cenografia temporal própria e alternância de lados da marca nas cenas V11.
+
+- Completa configurações, guia, verificação avulsa, vínculos de revisão, detalhes e modalidade de pasta/projeto.

@@ -40,6 +40,7 @@ export async function certificateDefinition(record,symbol,emittedAt=new Date().t
  section('06 | Manifesto e provas temporais'),
  field('MANIFESTO ASSOCIADO','manifesto.json'),field('HASH SHA-256 DO MANIFESTO',r.sha256),
  field('ESTADO DE VERIFICAÇÃO',status),
+ ...(m.previous?[field('IDENTIFICADOR DO MANIFESTO ANTERIOR',m.previous.id),field('SHA-256 DO MANIFESTO ANTERIOR',m.previous.sha256)]:[]),
  ...(r.artifacts??[]).flatMap(a=>[field('MÉTODO / ESTADO',artifactLabel(a.kind)),field('ARQUIVO DE PROVA / REFERÊNCIA',proofPath(a))]),
  section('07 | Como verificar'),
  txt('1. Preserve o manifesto e os arquivos de prova originais. 2. Abra a área de verificação do THENWHOVEN e forneça os arquivos correspondentes. 3. Compare os hashes e consulte o estado de cada prova temporal.'),
