@@ -39,3 +39,5 @@
 - Revisão das minutas jurídicas, documentação e nomes semânticos de exportação, com teste de capacidade e confirmação de remoção.
 
 - Identificação e contatos autorizados nos documentos legais, licença proprietária e teste de contrato institucional.
+
+- Corrige resolução das páginas institucionais e de compartilhamento no Vite dev/preview, com testes de navegação real.

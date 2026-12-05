@@ -39,3 +39,7 @@ Build estático em dist. Eurobase Free previsto, condicionado a custo zero, dom�
 ## Responsável e contato
 
 Yan William Veloso da Costa (Amarath Pampadash). Contato público: yanveloso1611@gmail.com | +55 (91) 9 8074-2854. Licença proprietária: [LICENSE](LICENSE). Minutas ainda não vigentes.
+
+### Páginas institucionais locais
+
+Os endereços /termos/, /privacidade/, /cookies/ e /compartilhar/ são páginas estáticas, não abas React. A configuração Vite resolve os índices de diretório no dev e preview. Após atualizar o repositório, reinicie o servidor para carregar a configuração.
