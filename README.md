@@ -47,3 +47,7 @@ Os endereços /termos/, /privacidade/, /cookies/ e /compartilhar/ são páginas 
 ### Desempenho
 
 `npm run validate` inclui `check:performance`: orçamento de 150 KiB gzip para JS/CSS diretamente referenciados pelo HTML inicial. PDF, verificação documental e rolagem suave são carregados sob demanda. Os testes Chromium preservam somente documentos fictícios e prévias públicas em `test-results/documentos`.
+
+### Histórico e lixeira
+
+A lixeira não apaga automaticamente registros. Permite mover versões ou famílias, restaurar e excluir definitivamente com confirmação. Os limites 10/10 aplicam-se ao histórico ativo; o orçamento agregado de aproximadamente 16 MiB inclui a lixeira. O backup integral mantém seu estado local, sem alterar os bytes do manifesto. O Guia explica cada campo e sugestão. O favicon acompanha `prefers-color-scheme`, não o tema escolhido na interface.
