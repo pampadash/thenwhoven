@@ -1,4 +1,4 @@
-# Plano de release v1.0.0 — ainda não autorizada
+# Plano de release v1.0.0 — autorizado em 05/12/2026, condicionado à CI e custo zero
 ## Gates
 - CI verde, lockfile versionado e npm ci; avisos de terceiros sem pendências; auditoria de dependências.
 - Homologação visual, PDF (incluindo multipágina), OG e favicon.
@@ -41,3 +41,7 @@ Após atualizar a branch, utilizar o OpenSSL do Git já disponível no PATH da s
 ## B15.3 — Validação Windows concluída
 
 B15.3: Windows 0b46d35 homologado pelo usuário: 79/79 testes, OpenSSL 3.5.6, typecheck, build Vite, check:build e check:performance aprovados; 103608 bytes gzip de entrada. Aviso não bloqueante: @napi-rs/canvas-win32-x64-msvc@1.2.1 sem LICENSE próprio no pacote instalado. Lockfile confirma mesmo projeto Canvas, versão 1.2.1, MIT e dependência opcional específica Windows. Estende fallback já revisado do LICENSE upstream v1.2.1 (MIT e aviso Chromium) exclusivamente à variante Windows x64 MSVC dessa versão, sem alterar dependências nem suprimir avisos de versões desconhecidas. Teste de regressão para variantes Windows/Linux e versão não revisada. CI anterior 47561555461 success; nova CI a confirmar. Windows deve repetir somente npm run build após pull e conferir 0 pendências. Sem alteração estética, merge, tag, release ou deploy.
+
+## B16 — Aprovação e preparação da versão estável
+
+B16: em 05/12/2026, usuário autoriza aprovação jurídica e limitações temporais documentadas, versão 1.0.0, merge, tag anotada e release condicionados a CI aprovada/custo zero; confirma vaga no Eurobase. Homologação 4edc166: 80/80 unitários, 13/13 Chromium, 0 pendências e Windows build aprovado. Atualiza package.json/lock root para 1.0.0 sem modificar dependências ou formatos de manifesto; documentos aprovados com vigência a partir da publicação, bases legais conforme proposta aprovada, DPA condicionado ao acordo efetivamente aceito (não afirmar verificação do contrato), noindex de prévia preservado. CI testa também build:release com origem reservada fictícia https://thenwhoven.example.invalid, jamais publicar essa origem. Usuário quer sincronizar main e tag no computador antes do deploy. Aguardam CI da versão, merge/tag/release, origem real, conferência Free/quota e condições contratuais/DPA, sincronização e homologação pública. Sem deploy nesta etapa.

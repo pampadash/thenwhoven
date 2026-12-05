@@ -24,6 +24,11 @@ jobs:
       - run: npm run validate
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run test:browser
+      - name: Validar build de release com origem fictícia reservada
+        env:
+          THENWHOVEN_RELEASE: '1'
+          THENWHOVEN_PUBLIC_ORIGIN: https://thenwhoven.example.invalid
+        run: npm run build:release
       - name: Diagnóstico externo FreeTSA (somente fixture sintética)
         if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[probe-freetsa]') }}
         continue-on-error: true

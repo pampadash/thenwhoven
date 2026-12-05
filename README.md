@@ -2,7 +2,7 @@
 
 O tempo passa. A evidência permanece
 
-Aplicação local-first para registro particular, preservação e comparação de evidências digitais. Versão 0.1.0 experimental, ainda não publicada. Sem backend próprio, conta ou sincronização de registros.
+Aplicação local-first para registro particular, preservação e comparação de evidências digitais. Versão 1.0.0, preparada para publicação. Sem backend próprio, conta ou sincronização de registros.
 
 ## Executar localmente
 
@@ -17,7 +17,7 @@ Abra o endereço indicado pelo Vite. Para validar: `npm run validate`, `npx --no
 
 ## Funcionalidades
 
-Início V11, Certificar (arquivos, pasta, texto e revisões), Verificar (análise integrada, hash avulso e vínculos), Registros (histórico, backup/restauração e remoção local confirmada), Guia e Configurações. Manifestos formato 1 e 2 com SHA-256, Worker incremental, IndexedDB, PDF sob demanda, ZIP STORE, anexos OTS/TSQ/TSR, favicon e OG por tema. Limites locais 10 famílias/10 versões por família, 10 por página e aproximadamente 16 MiB de dados de registros. Não persistir originais ou PDF.
+Início V11, Certificar (arquivos, pasta, texto e revisões), Verificar (análise integrada, hash avulso e vínculos), Registros (histórico, backup/restauração e lixeira, recuperação e exclusão definitiva confirmada), Guia e Configurações. Manifestos formato 1 e 2 com SHA-256, Worker incremental, IndexedDB, PDF sob demanda, ZIP STORE, anexos OTS/TSQ/TSR, favicon por preferência do navegador e OG por tema. Limites locais 10 famílias/10 versões por família, 10 por página e aproximadamente 16 MiB de dados de registros. Não persistir originais ou PDF.
 
 **Limites probatórios:** data local declaratória; a prova temporal deve ser validada independentemente. FreeTSA foi verificado via Node/OpenSSL em fixture sintética, mas a consulta Chromium falhou. OpenTimestamps manual. PDF textual não autentica autoria, assinatura ou posição visual; hashes não provam identidade ou titularidade.
 
@@ -34,11 +34,11 @@ Início V11, Certificar (arquivos, pasta, texto e revisões), Verificar (anális
 
 ## Publicação
 
-Build estático em dist. Eurobase Free previsto, condicionado a custo zero, domínio, documentos jurídicos aprovados, DPA/fluxos aplicáveis, CI e autorização. Indexação bloqueada até a homologação. Nenhum dado real deve ser incluído no repositório. Código e marca originais reservados; licenças de terceiros preservadas nos avisos do build.
+Build estático em dist. Eurobase Free previsto, condicionado a custo zero, domínio, documentos jurídicos aprovados, DPA/fluxos aplicáveis, CI e autorização. Build padrão permanece não indexável; build de publicação exige origem HTTPS confirmada e THENWHOVEN_RELEASE=1. A execução no Eurobase requer conferência da conta e das condições aplicáveis. Nenhum dado real deve ser incluído no repositório. Código e marca originais reservados; licenças de terceiros preservadas nos avisos do build.
 
 ## Responsável e contato
 
-Yan William Veloso da Costa (Amarath Pampadash). Contato público: yanveloso1611@gmail.com | +55 (91) 9 8074-2854. Licença proprietária: [LICENSE](LICENSE). Minutas ainda não vigentes.
+Yan William Veloso da Costa (Amarath Pampadash). Contato público: yanveloso1611@gmail.com | +55 (91) 9 8074-2854. Licença proprietária: [LICENSE](LICENSE). Documentos aprovados pelo responsável em 05/12/2026, com vigência a partir da publicação.
 
 ### Páginas institucionais locais
 

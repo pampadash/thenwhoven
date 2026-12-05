@@ -1,5 +1,11 @@
 # Changelog
-## [0.1.0] — Em desenvolvimento
+## [1.0.0] — Primeira versão estável (05/12/2026)
+
+- Registro e verificação local de evidências digitais, revisões, certificado PDF, manifesto, ZIP, histórico, lixeira e backups.
+- Documentos jurídicos aprovados pelo responsável, SEO de produção condicionado à configuração real do host.
+- Provas temporais externas continuam opcionais e sujeitas a verificação independente; nenhuma validação temporal automática no navegador.
+
+### Histórico do desenvolvimento (0.1.0)
 - Núcleo experimental SHA-256, manifesto POC, testes e contrato documental.
 - Interface inicial React, temas, manifesto experimental formato 1, registros IndexedDB e comparação/exportação JSON.
 - CI ampliada para teste e build; sem lançamento.

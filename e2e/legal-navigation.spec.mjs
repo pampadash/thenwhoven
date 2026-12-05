@@ -8,7 +8,7 @@ for(const [environment,origin] of [['desenvolvimento','http://127.0.0.1:4174'],[
    await page.getByRole('navigation',{name:'Documentos e compartilhamento'}).getByRole('link',{name:label,exact:true}).click();
    await expect(page).toHaveURL(origin+path);
    await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible();
-   await expect(page.locator('main .draft')).toContainText('Minuta para revisão');
+   await expect(page.locator('main .draft')).toContainText('Versão 1.0.0');
    await expect(page.locator('a[href^="mailto:"]')).not.toHaveCount(0);
    await expect(page.locator('#root')).toHaveCount(0);
    await page.reload();await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible();
