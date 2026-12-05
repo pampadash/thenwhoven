@@ -1,0 +1,17 @@
+# THENWHOVEN
+
+> Ferramenta local-first para registro e comparação de evidências digitais.
+
+Versão 1.0.0. Não é autoridade certificadora, registro oficial de propriedade intelectual ou comprovação automática de autoria. Provas temporais exigem validação independente. Nenhum manifesto privado é disponibilizado para indexação.
+
+## Documentos
+- [Termos de uso](/termos/).
+- [Política de privacidade](/privacidade/).
+- [Aviso de cookies e armazenamento local](/cookies/).
+
+## Funções
+- Registro particular de arquivos, textos e versões, processamento SHA-256 local.
+- Comparação de manifestos, arquivos, PDFs e pacotes ZIP STORE; anexos temporais sujeitos a validação independente.
+- Histórico local: até 10 famílias ativas e 10 versões por família; backup, restauração e lixeira sem descarte automático.
+
+O conteúdo de registros não é acessível por URL pública. O aplicativo não oferece autenticação de identidade nem garantia de data independente.
