@@ -25,3 +25,5 @@ B07 encerrado: CI 47415604255 completed/success, logs 48/48, typecheck e build a
 B08 CI 47416302205 completed/success, logs 51/51. B09: pedido explícito de favicon e OG adaptados ao tema; favicon dinâmico e theme-color em todas páginas, variantes SVG 1200x630 e rotas estáticas de compartilhamento claro/escuro. PNG/JPEG e OG absoluto aguardam origem HTTPS e homologação. Sem dados privados em URLs; 3 testes novos. CI a confirmar. Sem deploy.
 
 B09 revisão: CI 47417032215 success. Geração de PNG OG no build e metadados absolutos condicionados a THENWHOVEN_PUBLIC_ORIGIN (sem liberar noindex), botão copiar link do tema atual, correção inversão das prévias. @resvg/resvg-js dev-only com SVG próprio; tipografia e dependências pendentes de homologação. Dois testes novos. CI novo head a conferir.
+
+B09 head c657c64 CI 47417272419 completed/success. B10 (05/12): Vite 7.3.8 corrige advisory da série 7, Playwright Chromium com três cenários E2E, preview local, CI gera lockfile/audit em artefato temporário. Sem versionar lockfile ainda; aguardar resultados, rever auditoria e licenças. Sem prova externa real ou publicação.

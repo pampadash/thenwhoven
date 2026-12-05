@@ -14,7 +14,8 @@
     "build": "npm run typecheck && vite build && node scripts/prepare-og.mjs",
     "preview": "vite preview",
     "validate": "npm test && npm run build",
-    "verify:tsa": "node scripts/verify-tsa.mjs"
+    "verify:tsa": "node scripts/verify-tsa.mjs",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "react": "19.0.0",
@@ -27,7 +28,8 @@
     "@types/react": "19.0.0",
     "@types/react-dom": "19.0.0",
     "typescript": "5.9.3",
-    "vite": "7.0.0",
-    "@resvg/resvg-js": "2.6.2"
+    "vite": "7.3.8",
+    "@resvg/resvg-js": "2.6.2",
+    "@playwright/test": "1.65.2"
   }
 }

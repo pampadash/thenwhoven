@@ -17,3 +17,5 @@
 - Favicon e cor do navegador adaptativos; variantes de prévia e endereços estáticos de compartilhamento por tema.
 
 - Geração de PNGs OG no build e seleção de link pelo tema resolvido, sem publicar automaticamente.
+
+- Atualização de segurança do Vite e testes E2E Chromium dos fluxos de registro, exportação, verificação, backup e temas.

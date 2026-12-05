@@ -12,11 +12,28 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm install --ignore-scripts --no-audit --no-fund --package-lock=false
+      - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npm run validate
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run test:browser
+      - name: Diagnóstico de dependências
+        if: always()
+        run: npm audit --json > npm-audit.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostico-validacao
+          path: |
+            package-lock.json
+            npm-audit.json
+            test-results/
+          retention-days: 3
+          if-no-files-found: warn
