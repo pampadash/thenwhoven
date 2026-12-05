@@ -29,3 +29,5 @@ B09 revisão: CI 47417032215 success. Geração de PNG OG no build e metadados a
 B09 head c657c64 CI 47417272419 completed/success. B10 (05/12): Vite 7.3.8 corrige advisory da série 7, Playwright Chromium com três cenários E2E, preview local, CI gera lockfile/audit em artefato temporário. Sem versionar lockfile ainda; aguardar resultados, rever auditoria e licenças. Sem prova externa real ou publicação.
 
 B10 CI 47509888826 completed/success: três E2E aprovados (7,6s), build e testes unitários aprovados. Artefato 15928476638 recuperado, SHA-256 conferido, npm audit 0 vulnerabilidades conhecidas na árvore B10. B11: PDF.js 6.5.438 sob demanda, extração local limitada e comparação de ocorrências textuais com manifesto, PDF opcional ou ZIP. Não comprova autenticidade/assinatura/identidade/tempo. Novo lockfile e auditoria necessários; revisão de licenças pendente. Dois testes unitários e ampliação E2E; CI a confirmar. Sem publicação.
+
+B11 revisão: assertiva E2E exata para localizado/não localizado, cenário com manifesto alterado e espera por término da análise. Exportação do relatório bloqueada durante processamento. CI do novo head pendente.
