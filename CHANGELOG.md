@@ -37,3 +37,5 @@
 - Limites de gestão local 10/10, paginação, capacidade transacional e otimizações de renderização e hash.
 
 - Revisão das minutas jurídicas, documentação e nomes semânticos de exportação, com teste de capacidade e confirmação de remoção.
+
+- Identificação e contatos autorizados nos documentos legais, licença proprietária e teste de contrato institucional.

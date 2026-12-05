@@ -35,3 +35,7 @@ Início V11, Certificar (arquivos, pasta, texto e revisões), Verificar (anális
 ## Publicação
 
 Build estático em dist. Eurobase Free previsto, condicionado a custo zero, domínio, documentos jurídicos aprovados, DPA/fluxos aplicáveis, CI e autorização. Indexação bloqueada até a homologação. Nenhum dado real deve ser incluído no repositório. Código e marca originais reservados; licenças de terceiros preservadas nos avisos do build.
+
+## Responsável e contato
+
+Yan William Veloso da Costa (Amarath Pampadash). Contato público: yanveloso1611@gmail.com | +55 (91) 9 8074-2854. Licença proprietária: [LICENSE](LICENSE). Minutas ainda não vigentes.
