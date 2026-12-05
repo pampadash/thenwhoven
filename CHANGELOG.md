@@ -55,3 +55,5 @@
 - Acabamento de alinhamentos e metadados SEO, modo de publicação bloqueado por versão/minutas e plano de release 1.0.0.
 
 - Versionamento verificável das dependências e instalação reproduzível com npm ci; aviso original canvas.
+
+- Acabamento final de tema e rodapé, versão centralizada, OG vetorial com fonte local, avisos revisados e teste multipágina.

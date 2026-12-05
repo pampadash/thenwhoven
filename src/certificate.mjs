@@ -1,3 +1,4 @@
+import {VERSION_LABEL} from './version.mjs';
 import {validateStored} from './backup.mjs';
 import {parseRecord} from './manifest.mjs';
 import {artifactLabel,proofPath} from './proofs.mjs';
@@ -57,7 +58,7 @@ export async function certificateDefinition(record,symbol,emittedAt=new Date().t
  section('08 | Observações e limites'),
  m.notes?txt(m.notes):null,
  txt('Este documento é um registro particular de evidências digitais. Os hashes permitem comparar conteúdos; as provas temporais validadas demonstram existência até a referência indicada, conforme o método utilizado. O registro não comprova, por si só, autoria, identidade, titularidade, veracidade das declarações ou registro oficial de propriedade intelectual. Não equivale automaticamente à certificação ICP-Brasil. A prova do manifesto não autentica, por si só, todos os bytes deste PDF.',{fontSize:8.2,color:muted,margin:[0,8,0,6]}),
- txt('Emitido por THENWHOVEN · versão 0.1.0 experimental · '+emittedAt,{fontSize:8.2,color:muted})
+ txt('Emitido por THENWHOVEN · '+VERSION_LABEL+' · '+emittedAt,{fontSize:8.2,color:muted})
  ].filter(Boolean);
  return {pageSize:'A4',pageMargins:[51,46.75,51,46.75],defaultStyle:{font:'Roboto',fontSize:9.8,color:ink},info:{title,author:'THENWHOVEN',subject:'Registro local sem prova temporal validada'},footer:(p,n)=>({columns:[txt('THENWHOVEN | Documento particular de evidência digital.',{width:'*'}),txt('Página '+p+' / '+n,{width:'auto',alignment:'right'})],fontSize:8,color:muted,margin:[51,12,51,0]}),content};
 }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,copyFileSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {validOrigin,prepareOg} from '../scripts/prepare-og.mjs';
+import {validOrigin,prepareOg,outlineOg} from '../scripts/prepare-og.mjs';
 test('origem OG aceita apenas HTTPS sem dados adicionais',()=>{assert.equal(validOrigin('https://example.invalid/'),'https://example.invalid');assert.equal(validOrigin(''),null);for(const s of ['http://example.invalid','https://example.invalid/path','https://example.invalid/?x=1','https://user@example.invalid'])assert.throws(()=>validOrigin(s));});
 test('gera PNGs 1200x630 e metadados distintos sem liberar indexação',()=>{
  const dir=mkdtempSync(join(tmpdir(),'tw-og-'));
@@ -18,3 +18,5 @@ test('gera PNGs 1200x630 e metadados distintos sem liberar indexação',()=>{
  assert.ok(light.includes('https://example.invalid/brand/og-light.png'));assert.ok(dark.includes('https://example.invalid/brand/og-dark.png'));assert.ok(dark.includes('https://example.invalid/compartilhar/escuro/'));assert.ok(dark.includes('noindex,nofollow'));
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('OG usa contornos da fonte local, não fontes do sistema',()=>{const svg=readFileSync(new URL('../public/brand/og-light.svg',import.meta.url),'utf8'),a=outlineOg(svg),b=outlineOg(svg);assert.equal(a,b);assert.ok(!a.includes('<text '));assert.ok(a.includes('aria-label="THENWHOVEN"'));assert.ok(a.includes('<path d="'));});

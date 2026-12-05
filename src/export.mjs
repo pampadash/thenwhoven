@@ -1,3 +1,4 @@
+import {VERSION_LABEL} from './version.mjs';
 import {certificateDefinition} from './certificate.mjs';
 import {validateStored} from './backup.mjs';
 import symbol from './brand-symbol.mjs';
@@ -26,7 +27,7 @@ export async function createPackage(record,originals=[]){
  }
  const pdf=await renderCertificate(r,{packaged:true}),{zipSync}=await import('fflate');
  archive['certificado.pdf']=pdf;archive['manifesto.json']=enc.encode(r.manifest);
- archive['LEIA-ME.txt']=enc.encode('THENWHOVEN — pacote experimental.\nPreserve os bytes de manifesto.json.\nNenhuma prova temporal independente foi validada.\nAnexos temporais, quando presentes, não representam validação.\n'+(originals.length?'Originais incluídos e comparados com o manifesto.':'Arquivos originais não incluídos.')+'\nO PDF não autentica autoria nem todos os seus próprios bytes.\n');
+ archive['LEIA-ME.txt']=enc.encode('THENWHOVEN — pacote '+VERSION_LABEL+'.\nPreserve os bytes de manifesto.json.\nNenhuma prova temporal independente foi validada.\nAnexos temporais, quando presentes, não representam validação.\n'+(originals.length?'Originais incluídos e comparados com o manifesto.':'Arquivos originais não incluídos.')+'\nO PDF não autentica autoria nem todos os seus próprios bytes.\n');
  for(const a of r.artifacts??[])archive[proofPath(a)]=artifactBytes(a);
  const payload=Object.values(archive).reduce((sum,b)=>sum+b.length,0);
  if(payload>PACKAGE_LIMIT-1024*1024||pdf.length>MAX_BUFFER_BYTES)throw new Error('Pacote excede limite de memória.');

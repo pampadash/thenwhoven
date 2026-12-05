@@ -13,3 +13,6 @@
 5. Homologar HTTPS, rotas, ausência de acesso a registros remotos, resposta de headers/404, legal, SEO, OG, fluxo local com dados sintéticos. Não enviar conteúdo real a provedores. Se falhar, reverter pelo mecanismo de deployment anterior; não reescrever tag publicada.
 ## Nota de release proposta
 Primeira versão estável: registro e verificação local de evidências; manifestos 1/2, SHA-256 incremental, certificado, ZIP, anexos temporais, revisões, histórico, lixeira, backup, guia e temas. Limites 10/10 ativos e ~16 MiB agregados. FreeTSA no navegador pode falhar e OTS manual; nenhum carimbo validado automaticamente. A publicação não equivale a registro oficial ou certificação ICP-Brasil.
+
+## B14.8 — Checklist de execução
+Estética aprovada pelo usuário; ajuste pontual final nos recortes. Versão da interface/PDF/pacote centralizada em package.json. Não atualizar 1.0.0 antes da aprovação final e da remoção de minutas. A origem exata precisa ser confirmada pelo painel Eurobase; não criar projeto antecipadamente. O texto de licença MIT declarado para brotli/dfa foi suplementado com texto SPDX e atribuição expressa, sem declarar recuperação de LICENSE inexistente. Validar o inventário, avisos e auditoria da CI. Verificar páginas públicas, SEO, OG e cabeçalhos no host; _headers não é garantia de configuração NGINX. Não ativar cobrança ou mudar visibilidade.
