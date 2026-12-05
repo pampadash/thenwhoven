@@ -39,3 +39,5 @@ B12 CI 47510615023 aprovada, 58/58 e 3/3 E2E. FreeTSA real via Node verificado O
 B13 CI 47510963742 completed/success. B13.2: pedido de reutilização estrutural CRONOSSOM/WHEEKFLOW, assinatura ANTERIORIDADE. Port direto de componentes WHEEKFLOW V1/V11, quatro cenas sticky e rotação, indicador, morph/fallback, Lenis opcional, footer/chrome e marca duas linhas. CI e acabamento estático a confirmar. Sem merge/deploy.
 
 B13.2 acabamento: assinatura visual estática e OG, teste narrativa V11; build gera inventário de avisos, cabeçalhos estáticos, canonical/sitemap condicionais e gates check:build/check:release. Sem liberar indexação; verificação do host, lockfile, licenças ausentes e minutas continuam pendentes. CI a confirmar.
+
+B13.3: usuário aprova hero V11, solicita fundos próprios e alternância lateral. Preservados relógio, rotação, capítulos e crossfade; campo temporal vetorial, trilhas de evidência, matriz ilustrativa, cenas de sequência/comparação/pacote e símbolo centro→direita→esquerda→direita. E2E verifica sinais laterais. CI anterior 47547842245 success; 3 avisos de terceiros pendentes. Sem deploy.
