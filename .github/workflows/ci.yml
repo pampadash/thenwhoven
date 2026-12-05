@@ -21,6 +21,9 @@ jobs:
         with:
           node-version: '24'
       - run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Exportar lockfile verificável (somente checkpoint explícito)
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[lockfile]') }}
+        run: node scripts/emit-lockfile.mjs
       - run: npm run validate
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run test:browser

@@ -12,4 +12,6 @@ Em desenvolvimento, não publicada. Não é autoridade certificadora, registro o
 ## Funções
 - Registro particular de arquivos, textos e versões, processamento SHA-256 local.
 - Comparação de manifestos, arquivos, PDFs e pacotes ZIP STORE; anexos temporais sujeitos a validação independente.
-- Histórico local: até 10 famílias e 10 versões por família; backup e restauração local.
+- Histórico local: até 10 famílias ativas e 10 versões por família; backup, restauração e lixeira sem descarte automático.
+
+O conteúdo de registros não é acessível por URL pública. O aplicativo não oferece autenticação de identidade nem garantia de data independente.

@@ -51,3 +51,5 @@
 - Lixeira local com recuperação, exclusão confirmada e backup de estado; histórico refinado e favicon independente do tema interno.
 
 - Guia didático de campos e opções, seletores estilizados e atualização das minutas para a lixeira.
+
+- Acabamento de alinhamentos e metadados SEO, modo de publicação bloqueado por versão/minutas e plano de release 1.0.0.
