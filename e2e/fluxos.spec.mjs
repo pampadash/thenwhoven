@@ -20,10 +20,11 @@ test('criação com Worker, PDF/ZIP, persistência, comparação e restauração
  const backup=await download(page,page.getByRole('button',{name:'Exportar backup JSON'}));
  await page.getByRole('button',{name:'Verificar',exact:true}).click();
  await page.getByLabel('Manifesto JSON ou pacote ZIP sem compressão').setInputFiles({name:manifest.name,mimeType:'application/json',buffer:manifest.bytes});
+ await page.getByLabel('Certificado PDF (opcional)').setInputFiles({name:pdf.name,mimeType:'application/pdf',buffer:pdf.bytes});
  await page.getByLabel('Arquivos correspondentes').setInputFiles(original);
- await page.getByRole('main').getByRole('button',{name:'Verificar',exact:true}).click();await expect(page.getByText('correspondente',{exact:true})).toBeVisible();
+ await page.getByRole('main').getByRole('button',{name:'Verificar',exact:true}).click();await expect(page.getByText('correspondente',{exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'Inspeção documental — ocorrências textuais'})).toBeVisible();await expect(page.getByText('SHA-256 do manifesto:',{exact:false}).filter({has:page.locator('strong')})).toContainText('localizado');
  await page.getByLabel('Arquivos correspondentes').setInputFiles({...original,buffer:Buffer.from('alterado')});await page.getByRole('main').getByRole('button',{name:'Verificar',exact:true}).click();await expect(page.getByText('divergente',{exact:true})).toBeVisible();
- await page.getByLabel('Manifesto JSON ou pacote ZIP sem compressão').setInputFiles({name:zip.name,mimeType:'application/zip',buffer:zip.bytes});await page.getByLabel('Arquivos correspondentes').setInputFiles(original);await page.getByRole('main').getByRole('button',{name:'Verificar',exact:true}).click();await expect(page.getByRole('heading',{name:'Inventário do pacote'})).toBeVisible();
+ await page.getByLabel('Manifesto JSON ou pacote ZIP sem compressão').setInputFiles({name:zip.name,mimeType:'application/zip',buffer:zip.bytes});await page.getByLabel('Arquivos correspondentes').setInputFiles(original);await page.getByRole('main').getByRole('button',{name:'Verificar',exact:true}).click();await expect(page.getByRole('heading',{name:'Inventário do pacote'})).toBeVisible();await expect(page.getByRole('heading',{name:'Inspeção documental — ocorrências textuais'})).toBeVisible();
  await page.getByRole('button',{name:'Registros',exact:true}).click();await page.getByLabel('Restaurar backup sem sobrescrever registros').setInputFiles({name:backup.name,mimeType:'application/json',buffer:backup.bytes});await expect(page.getByText('0 registros restaurados ou complementados; 1 já existentes.')).toBeVisible();
  expect(errors).toEqual([]);expect(external).toEqual([]);
 });

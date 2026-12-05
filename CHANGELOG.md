@@ -19,3 +19,5 @@
 - Geração de PNGs OG no build e seleção de link pelo tema resolvido, sem publicar automaticamente.
 
 - Atualização de segurança do Vite e testes E2E Chromium dos fluxos de registro, exportação, verificação, backup e temas.
+
+- Inspeção documental local de ocorrências textuais do PDF frente ao manifesto; diagnóstico de dependências B10 revisado.
