@@ -47,3 +47,5 @@
 - Revisão dos campos de certificação, preenchimento condicional, descrições por evidência, validação prévia e ampliação da conferência documental.
 
 - Alinha referências de arquivos e informações temporais no PDF ao tipo de exportação e ao modelo personalizado.
+
+- Lixeira local com recuperação, exclusão confirmada e backup de estado; histórico refinado e favicon independente do tema interno.

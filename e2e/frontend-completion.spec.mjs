@@ -3,7 +3,7 @@ test('configurações, hash avulso e revisão sem sobrescrever registros',async(
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
  const nav=page.getByRole('navigation',{name:'Principal'});
  await nav.getByRole('button',{name:'Configurações',exact:true}).click();await expect(page.getByRole('heading',{name:'Configurações',exact:true})).toBeVisible();
- await page.getByLabel('Tema preferido').selectOption('dark');await expect(page.locator('#tw-favicon')).toHaveAttribute('href','/brand/favicon-dark.svg');
+ await page.emulateMedia({colorScheme:'light'});await page.getByLabel('Tema preferido').selectOption('dark');await expect(page.locator('#tw-favicon')).toHaveAttribute('href','/brand/favicon-light.svg');
  await nav.getByRole('button',{name:'Verificar',exact:true}).click();await page.getByRole('button',{name:'Hash avulso',exact:true}).click();
  await page.getByLabel('Arquivo para hash').setInputFiles({name:'abc.txt',mimeType:'text/plain',buffer:Buffer.from('abc')});await page.getByLabel('SHA-256 de referência (opcional)').fill('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');await page.getByRole('button',{name:'Calcular SHA-256'}).click();await expect(page.getByText('Hash correspondente.',{exact:true})).toBeVisible();
  await nav.getByRole('button',{name:'Certificar',exact:true}).click();

@@ -12,7 +12,10 @@ test('restauração respeita limites atômicos e remoção exige confirmação',
  await upload(records.slice(10));await expect(page.getByRole('status').filter({hasText:'Limite de 10 grupos'})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Grupo 11',exact:true})).toHaveCount(0);
  const card=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Grupo 1',exact:true})});
- page.once('dialog',d=>d.dismiss());await card.getByRole('button',{name:'Remover cópia local'}).click();await expect(card).toBeVisible();
- page.once('dialog',d=>d.accept());await card.getByRole('button',{name:'Remover cópia local'}).click();await expect(page.getByText('Cópia local removida.',{exact:true})).toBeVisible();
+ await card.getByRole('button',{name:'Mover versão para lixeira'}).click();await page.getByRole('dialog').getByRole('button',{name:'Cancelar'}).click();await expect(card).toBeVisible();
+ await card.getByRole('button',{name:'Mover versão para lixeira'}).click();await page.getByRole('dialog').getByRole('button',{name:'Mover para lixeira',exact:true}).click();await expect(page.getByText('Registros movidos para a lixeira.',{exact:true})).toBeVisible();
  await upload(records.slice(10));await expect(page.getByRole('heading',{name:'Grupo 11',exact:true})).toBeVisible();
+ await page.getByRole('navigation',{name:'Principal'}).getByRole('button',{name:'Lixeira',exact:true}).click();
+ await page.getByRole('button',{name:'Restaurar versão'}).click();await page.getByRole('dialog').getByRole('button',{name:'Restaurar',exact:true}).click();await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Limite de 10 grupos');await page.getByRole('dialog').getByRole('button',{name:'Cancelar'}).click();
+ await page.getByRole('button',{name:'Excluir definitivamente',exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:'Excluir definitivamente',exact:true}).click();await expect(page.getByRole('heading',{name:'Lixeira vazia'})).toBeVisible();
 });

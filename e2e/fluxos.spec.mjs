@@ -46,7 +46,7 @@ test('restauração em navegador limpo e prova TSQ preservada',async({page,brows
 });
 test('temas, favicon, páginas jurídicas e PNG de compartilhamento em viewport móvel',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');
- await page.getByLabel('Tema',{exact:true}).selectOption('dark');await expect(page.locator('#tw-favicon')).toHaveAttribute('href','/brand/favicon-dark.svg');
+ await page.emulateMedia({colorScheme:'light'});await page.getByLabel('Tema',{exact:true}).selectOption('dark');await expect(page.locator('#tw-favicon')).toHaveAttribute('href','/brand/favicon-light.svg');await page.emulateMedia({colorScheme:'dark'});await expect(page.locator('#tw-favicon')).toHaveAttribute('href','/brand/favicon-dark.svg');
  await page.getByRole('link',{name:'Privacidade',exact:true}).click();await expect(page.getByRole('heading',{name:'Política de privacidade',exact:true})).toBeVisible();await expect(page.locator('#tw-favicon')).toHaveAttribute('href','/brand/favicon-dark.svg');
  await page.goto('/compartilhar/');await expect(page.getByText('Tema atual: escuro.')).toBeVisible();await expect(page.getByRole('button',{name:'Copiar link do tema atual'})).toBeVisible();
  for(const t of ['light','dark']){const response=await page.request.get('/brand/og-'+t+'.png');expect(response.ok()).toBeTruthy();const bytes=await response.body();expect(bytes.readUInt32BE(16)).toBe(1200);expect(bytes.readUInt32BE(20)).toBe(630);}

@@ -8,7 +8,8 @@ export async function validateStored(r){
  const bytes=enc.encode(r.manifest),m=parseRecord(bytes),hash=await sha256(bytes);
  if(hash!==r.sha256||m.id!==r.id)throw new Error('Hash ou identificador do registro divergente.');
  const artifacts=await normalizeArtifacts(r.artifacts,hash);
- return {id:m.id,manifest:r.manifest,sha256:hash,title:m.object.title,createdAt:m.declaredAt,...(artifacts.length?{artifacts}:{})};
+ if(r.deletedAt!==undefined&&(typeof r.deletedAt!=='string'||!Number.isFinite(Date.parse(r.deletedAt))||new Date(r.deletedAt).toISOString()!==r.deletedAt))throw Error('Data de lixeira inválida.');
+ return {id:m.id,manifest:r.manifest,sha256:hash,title:m.object.title,createdAt:m.declaredAt,...(artifacts.length?{artifacts}:{}),...(r.deletedAt?{deletedAt:r.deletedAt}:{})};
 }
 export async function encodeBackup(records){
  if(!Array.isArray(records)||records.length>1000)throw new Error('Limite de 1000 registros por backup.');

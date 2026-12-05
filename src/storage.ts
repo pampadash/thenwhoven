@@ -1,8 +1,8 @@
 import {mergeArtifacts,normalizeArtifacts} from './proofs.mjs';
 import {validateStored} from './backup.mjs';
-import {checkCapacity,hasChildren} from './limits.mjs';
+import {checkWorkspace,planTrash} from './trash.mjs';
 export type ProofArtifact={kind:'ots'|'tsq'|'tsr';sha256:string;hex:string};
-export type StoredRecord={id:string;manifest:string;sha256:string;title:string;createdAt:string;artifacts?:ProofArtifact[]};
+export type StoredRecord={id:string;manifest:string;sha256:string;title:string;createdAt:string;artifacts?:ProofArtifact[];deletedAt?:string};
 
 function open():Promise<IDBDatabase>{
  return new Promise((resolve,reject)=>{
@@ -23,7 +23,8 @@ async function changeRecords<T>(change:(store:IDBObjectStore,records:StoredRecor
 export async function saveRecord(record:StoredRecord):Promise<void>{
  const valid=await validateStored(record) as StoredRecord;
  await changeRecords((store,current)=>{
-  checkCapacity([...current,valid]);store.add(valid);
+  if(valid.deletedAt)throw Error('Novo registro não pode iniciar na lixeira.');
+  checkWorkspace([...current,valid]);store.add(valid);
  });
 }
 export async function listRecords():Promise<StoredRecord[]>{
@@ -42,7 +43,7 @@ export async function restoreRecords(records:StoredRecord[]):Promise<{added:numb
     if(artifacts.length>(existing.artifacts?.length??0)){const updated={...existing,artifacts};merged.set(record.id,updated);writes.push(updated);added++;}else skipped++;
    }else throw Error('Conflito de identificador: '+record.id+'; nenhum registro restaurado.');
   }
-  if(writes.length)checkCapacity([...merged.values()]);
+  if(writes.length)checkWorkspace([...merged.values()]);
   for(const r of writes)store.put(r);return {added,skipped};
  });
 }
@@ -50,18 +51,18 @@ export async function attachArtifacts(record:StoredRecord,incoming:ProofArtifact
  const valid=await normalizeArtifacts(incoming,record.sha256) as ProofArtifact[];
  return changeRecords((store,current)=>{
   const existing=current.find(r=>r.id===record.id);
-  if(!existing||existing.manifest!==record.manifest||existing.sha256!==record.sha256)throw Error('Registro ausente ou alterado.');
+  if(!existing||existing.deletedAt||existing.manifest!==record.manifest||existing.sha256!==record.sha256)throw Error('Registro ausente ou alterado.');
   const updated={...existing,artifacts:mergeArtifacts(existing.artifacts,valid) as ProofArtifact[]};
-  if(updated.artifacts.length!==(existing.artifacts?.length??0)){checkCapacity(current.map(r=>r.id===updated.id?updated:r));store.put(updated);}
+  if(updated.artifacts.length!==(existing.artifacts?.length??0)){checkWorkspace(current.map(r=>r.id===updated.id?updated:r));store.put(updated);}
   return updated;
  });
 }
-// Exclusão exclusivamente local, solicitada explicitamente pelo usuário. Não rompe vínculos locais.
-export async function removeLocalRecord(record:StoredRecord):Promise<void>{
+// Mover, restaurar e excluir usam a mesma transação readwrite e conferem o snapshot selecionado.
+export async function changeTrash(targets:StoredRecord[],operation:'trash'|'restore'|'purge'):Promise<void>{
  await changeRecords((store,current)=>{
-  const existing=current.find(r=>r.id===record.id);
-  if(!existing||existing.sha256!==record.sha256||existing.manifest!==record.manifest||JSON.stringify(existing.artifacts??[])!==JSON.stringify(record.artifacts??[]))throw Error('Registro alterado em outra aba. Atualize e tente novamente.');
-  if(hasChildren(current,record.id))throw Error('Remova primeiro as revisões dependentes, preservando cópias externas.');
-  store.delete(record.id);
+  const next=planTrash(current,targets,operation) as StoredRecord[];
+  const selected=new Set(targets.map(r=>r.id));
+  if(operation==='purge')for(const r of targets)store.delete(r.id);
+  else for(const r of next)if(selected.has(r.id))store.put(r);
  });
 }
