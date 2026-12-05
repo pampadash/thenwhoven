@@ -43,3 +43,7 @@ Yan William Veloso da Costa (Amarath Pampadash). Contato público: yanveloso1611
 ### Páginas institucionais locais
 
 Os endereços /termos/, /privacidade/, /cookies/ e /compartilhar/ são páginas estáticas, não abas React. A configuração Vite resolve os índices de diretório no dev e preview. Após atualizar o repositório, reinicie o servidor para carregar a configuração.
+
+### Desempenho
+
+`npm run validate` inclui `check:performance`: orçamento de 150 KiB gzip para JS/CSS diretamente referenciados pelo HTML inicial. PDF, verificação documental e rolagem suave são carregados sob demanda. Os testes Chromium preservam somente documentos fictícios e prévias públicas em `test-results/documentos`.

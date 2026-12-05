@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {readFile} from 'node:fs/promises';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
 const original={name:'evidencia.txt',mimeType:'text/plain',buffer:Buffer.from('THENWHOVEN — evidência fictícia')};
 async function download(page,button){const [d]=await Promise.all([page.waitForEvent('download'),button.click()]);return {name:d.suggestedFilename(),bytes:await readFile(await d.path())};}
 async function create(page){
@@ -14,7 +14,7 @@ test('criação com Worker, PDF/ZIP, persistência, comparação e restauração
  const errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));await context.route('**/*',route=>{const u=new URL(route.request().url());if(u.protocol==='http:'&&u.hostname==='127.0.0.1')return route.continue();external.push(u.origin);return route.abort();});
  await create(page);
  const manifest=await download(page,page.getByRole('button',{name:'Baixar manifesto',exact:true}));const m=JSON.parse(manifest.bytes.toString('utf8'));expect(m.evidence[0].path).toBe(original.name);
- const pdf=await download(page,page.getByRole('button',{name:'Baixar PDF experimental'}));expect(pdf.bytes.subarray(0,5).toString()).toBe('%PDF-');
+ const pdf=await download(page,page.getByRole('button',{name:'Baixar PDF experimental'}));expect(pdf.bytes.subarray(0,5).toString()).toBe('%PDF-');await mkdir('test-results/documentos',{recursive:true});await writeFile('test-results/documentos/certificado-fixture.pdf',pdf.bytes);
  const zip=await download(page,page.getByRole('button',{name:'Baixar pacote ZIP',exact:true}));expect(zip.bytes.readUInt32LE(0)).toBe(0x04034b50);
  await page.reload();await page.getByRole('button',{name:'Registros',exact:true}).click();await expect(page.getByRole('heading',{name:'Projeto de teste'})).toBeVisible();
  const backup=await download(page,page.getByRole('button',{name:'Exportar backup JSON'}));
