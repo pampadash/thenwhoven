@@ -69,3 +69,5 @@
 - Corrige compatibilidade do verificador RFC 3161 com caminhos do Windows/MSYS, preservando a âncora explícita de confiança.
 
 - Inclui o aviso original Canvas 1.2.1 para a variante nativa Windows x64, com teste de regressão.
+
+- Configuração de detecção do Eurobase para hospedagem estática, sem backend próprio ou dependências adicionais.
