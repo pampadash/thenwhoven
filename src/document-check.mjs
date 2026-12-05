@@ -20,6 +20,8 @@ export async function compareDocumentText(text,manifestBytes,pdfHash,pageCount){
  add('Nome do declarante',m.declarant.name);
  add('Título do objeto',m.object.title);
  add('Data UTC declarada',m.declaredAt,true);
- for(const [i,e] of m.evidence.entries()){add('Evidência '+(i+1)+' — caminho',e.path);add('Evidência '+(i+1)+' — SHA-256',e.sha256,true);}
+ for(const [label,value] of [['Nome profissional / fantasia',m.declarant.professionalName],['Tipo de documento',m.declarant.documentType],['Documento',m.declarant.document],['Contato',m.declarant.contact],['Localidade',m.declarant.location],['Relação declarada',m.declarant.relation],['Categoria',m.object.category],['Descrição / finalidade',m.object.description],['Declaração',m.object.statement],['Conteúdo textual',m.object.text],['Observações',m.notes]])if(value.trim())add(label,value);
+ if(m.previous){add('Identificador do manifesto anterior',m.previous.id,true);add('SHA-256 do manifesto anterior',m.previous.sha256,true);}
+ for(const [i,e] of m.evidence.entries()){add('Evidência '+(i+1)+' — caminho',e.path);add('Evidência '+(i+1)+' — SHA-256',e.sha256,true);if(e.type.trim())add('Evidência '+(i+1)+' — tipo',e.type);if(e.description.trim())add('Evidência '+(i+1)+' — descrição',e.description);}
  return {pdfSha256:pdfHash,pages:pageCount,checks,scope:'ocorrências textuais; posição, significado, assinatura, aparência e autenticidade não verificados',temporalStatus:'nao-verificado'};
 }

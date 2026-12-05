@@ -43,3 +43,5 @@
 - Corrige resolução das páginas institucionais e de compartilhamento no Vite dev/preview, com testes de navegação real.
 
 - Orçamento de carregamento inicial, teste de módulos sob demanda e artefatos de homologação documental.
+
+- Revisão dos campos de certificação, preenchimento condicional, descrições por evidência, validação prévia e ampliação da conferência documental.

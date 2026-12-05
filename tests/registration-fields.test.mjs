@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {prepareRegistration} from '../src/registration-fields.mjs';
+import {createRecord,encodeRecord,parseRecord} from '../src/manifest.mjs';
+const raw={name:' Pessoa fictícia ',title:' Projeto ',text:'  linha 1\nlinha 2  '};
+const f={name:'a.txt',size:3,type:'text/plain'};
+test('mínimos obrigatórios e texto exato',()=>{const x=prepareRegistration(raw,[]);assert.equal(x.declarant.name,'Pessoa fictícia');assert.equal(x.object.text,raw.text);assert.equal(x.declarant.document,'');assert.throws(()=>prepareRegistration({...raw,name:' '},[]),/nome/);assert.throws(()=>prepareRegistration({...raw,title:' '},[]),/título/);assert.throws(()=>prepareRegistration({...raw,text:' \n'},[]),/arquivo ou conteúdo/);});
+test('identificação opcional em par, sem presumir identidade',()=>{assert.throws(()=>prepareRegistration({...raw,documentType:'CPF'},[]),/juntos/);assert.throws(()=>prepareRegistration({...raw,document:'123'},[]),/juntos/);assert.equal(prepareRegistration({...raw,documentType:'Outro',document:'AB-123'},[]).declarant.document,'AB-123');});
+test('descrição de arquivo vinculada e limites antes do hash',()=>{const x=prepareRegistration({...raw,text:''},[f],{0:'Primeiro rascunho'}),m=createRecord(x.declarant,x.object,[{path:f.name,size:3,type:f.type,sha256:'a'.repeat(64),description:x.evidenceDescriptions[0]}],x.notes);assert.equal(parseRecord(encodeRecord(m)).evidence[0].description,'Primeiro rascunho');assert.throws(()=>prepareRegistration(raw,[f,f]),/duplicado/);assert.throws(()=>prepareRegistration(raw,[{...f,size:2**31+1}]),/2 GiB/);assert.throws(()=>prepareRegistration(raw,[f],{0:'a'.repeat(2001)}),/2000/);});
+test('manifestos anteriores com documento desacompanhado continuam legíveis',()=>{const x=prepareRegistration(raw,[]),m=createRecord({...x.declarant,document:'legado'},x.object,[]);assert.equal(parseRecord(encodeRecord(m)).declarant.document,'legado');});
