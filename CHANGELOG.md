@@ -61,3 +61,5 @@
 - Script único de build de publicação compatível com Eurobase e roteiro de sincronização local.
 
 - Corrige compatibilidade do verificador RFC 3161 com caminhos do Windows/MSYS, preservando a âncora explícita de confiança.
+
+- Inclui o aviso original Canvas 1.2.1 para a variante nativa Windows x64, com teste de regressão.
