@@ -59,3 +59,5 @@
 - Acabamento final de tema e rodapé, versão centralizada, OG vetorial com fonte local, avisos revisados e teste multipágina.
 
 - Script único de build de publicação compatível com Eurobase e roteiro de sincronização local.
+
+- Corrige compatibilidade do verificador RFC 3161 com caminhos do Windows/MSYS, preservando a âncora explícita de confiança.

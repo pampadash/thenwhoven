@@ -10,7 +10,7 @@ import {sha256} from '../src/core.mjs';
 import {makeTimestampQuery} from '../src/proof-format.mjs';
 const script=fileURLToPath(new URL('../scripts/verify-tsa.mjs',import.meta.url));
 test('RFC 3161: autoridade fictícia assina e CLI rejeita solicitação divergente',async()=>{
- const cwd=mkdtempSync(join(tmpdir(),'tw-tsa-test-'));
+ const cwd=mkdtempSync(join(tmpdir(),'tw tsa test-'));
  const run=(args)=>{const r=spawnSync('openssl',args,{cwd,encoding:'utf8',timeout:15000});assert.equal(r.status,0,r.stderr||r.error?.message);};
  const put=(name,data)=>writeFileSync(join(cwd,name),data);
  try{
@@ -22,8 +22,10 @@ test('RFC 3161: autoridade fictícia assina e CLI rejeita solicitação divergen
  const d={name:'Teste',professionalName:'',documentType:'',document:'',contact:'',location:'',relation:''},o={title:'Teste',category:'',description:'',statement:'',text:'fixture fictício'};
  const bytes=encodeRecord(createRecord(d,o,[])),hash=await sha256(bytes);put('manifesto.json',bytes);put('req.tsq',makeTimestampQuery(hash,new Uint8Array(16).fill(128)));
  run(['ts','-reply','-config','tsa.cnf','-queryfile','req.tsq','-out','reply.tsr']);
- const verify=()=>spawnSync(process.execPath,[script,'manifesto.json','req.tsq','reply.tsr','ca.pem','tsa.crt'],{cwd,encoding:'utf8',timeout:30000});
+ const verify=(root='ca.pem')=>spawnSync(process.execPath,[script,'manifesto.json','req.tsq','reply.tsr',root,'tsa.crt'],{cwd,encoding:'utf8',timeout:30000});
  const good=verify();assert.equal(good.status,0,good.stderr||good.error?.message);assert.match(good.stdout,/Verificação RFC 3161 aprovada/);
+ run(['req','-x509','-newkey','rsa:2048','-nodes','-keyout','wrong.key','-out','wrong.pem','-subj','/CN=Untrusted synthetic root','-days','1','-addext','basicConstraints=critical,CA:TRUE']);
+ assert.notEqual(verify('wrong.pem').status,0,'Uma raiz diferente não pode validar a resposta.');
  put('req.tsq',makeTimestampQuery(hash,new Uint8Array(16).fill(17)));assert.notEqual(verify().status,0);
  put('req.tsq',makeTimestampQuery('ab'.repeat(32)));assert.notEqual(verify().status,0);
  }finally{rmSync(cwd,{recursive:true,force:true});}
