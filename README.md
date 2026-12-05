@@ -9,11 +9,11 @@ Aplicação local-first para registro particular, preservação e comparação d
 Node.js 24 recomendado (mínimo 22.12), Git e navegador moderno.
 
 ```sh
-npm install --ignore-scripts --no-audit --no-fund
+npm ci --ignore-scripts --no-audit --no-fund
 npm run dev -- --host 127.0.0.1
 ```
 
-Abra o endereço indicado pelo Vite. Para validar: `npm run validate`, `npx --no-install playwright install chromium`, `npm run test:browser`. CI executa testes Node, TypeScript, build, Chromium e diagnóstico de dependências. O lockfile definitivo ainda precisa ser versionado antes da release; após isso utilizar npm ci.
+Abra o endereço indicado pelo Vite. Para validar: `npm run validate`, `npx --no-install playwright install chromium`, `npm run test:browser`. CI executa testes Node, TypeScript, build, Chromium e diagnóstico de dependências. Lockfile versionado; utilize npm ci para reproduzir as dependências.
 
 ## Funcionalidades
 

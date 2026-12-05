@@ -53,3 +53,5 @@
 - Guia didático de campos e opções, seletores estilizados e atualização das minutas para a lixeira.
 
 - Acabamento de alinhamentos e metadados SEO, modo de publicação bloqueado por versão/minutas e plano de release 1.0.0.
+
+- Versionamento verificável das dependências e instalação reproduzível com npm ci; aviso original canvas.
