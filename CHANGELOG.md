@@ -35,3 +35,5 @@
 - Completa configurações, guia, verificação avulsa, vínculos de revisão, detalhes e modalidade de pasta/projeto.
 
 - Limites de gestão local 10/10, paginação, capacidade transacional e otimizações de renderização e hash.
+
+- Revisão das minutas jurídicas, documentação e nomes semânticos de exportação, com teste de capacidade e confirmação de remoção.

@@ -1,7 +1,37 @@
-# THENWHOVEN
+# THENWHOVEN — ANTERIORIDADE
 
 O tempo passa. A evidência permanece
 
-Aplicação local-first de certificação particular de anterioridade, integridade e verificação de evidências digitais. 0.1.0 experimental, não lançada.
+Aplicação local-first para registro particular, preservação e comparação de evidências digitais. Versão 0.1.0 experimental, ainda não publicada. Sem backend próprio, conta ou sincronização de registros.
 
-Node >=22.12: npm install, npm run dev, npm run validate. Lockfile ainda pendente; versões diretas fixadas provisoriamente. CI testa núcleo, typecheck e build, não navegador. Interface inicial, manifesto formato 1, verificação e histórico IndexedDB. Não usar como certificado de anterioridade: PDF/ZIP/backup experimentais disponíveis; provas externas, importação ZIP, SEO e minutas legais preparados; revisão jurídica, domínio e refinamento visual pendentes. [Contrato documental](docs/modelo-certificado.md) · [Formato](docs/manifesto.md).
+## Executar localmente
+
+Node.js 24 recomendado (mínimo 22.12), Git e navegador moderno.
+
+```sh
+npm install --ignore-scripts --no-audit --no-fund
+npm run dev -- --host 127.0.0.1
+```
+
+Abra o endereço indicado pelo Vite. Para validar: `npm run validate`, `npx --no-install playwright install chromium`, `npm run test:browser`. CI executa testes Node, TypeScript, build, Chromium e diagnóstico de dependências. O lockfile definitivo ainda precisa ser versionado antes da release; após isso utilizar npm ci.
+
+## Funcionalidades
+
+Início V11, Certificar (arquivos, pasta, texto e revisões), Verificar (análise integrada, hash avulso e vínculos), Registros (histórico, backup/restauração e remoção local confirmada), Guia e Configurações. Manifestos formato 1 e 2 com SHA-256, Worker incremental, IndexedDB, PDF sob demanda, ZIP STORE, anexos OTS/TSQ/TSR, favicon e OG por tema. Limites locais 10 famílias/10 versões por família, 10 por página e aproximadamente 16 MiB de dados de registros. Não persistir originais ou PDF.
+
+**Limites probatórios:** data local declaratória; a prova temporal deve ser validada independentemente. FreeTSA foi verificado via Node/OpenSSL em fixture sintética, mas a consulta Chromium falhou. OpenTimestamps manual. PDF textual não autentica autoria, assinatura ou posição visual; hashes não provam identidade ou titularidade.
+
+## Documentação
+
+- [Manifestos e revisões](docs/manifesto.md)
+- [Modelo documental](docs/modelo-certificado.md)
+- [Exportações](docs/exportacoes.md)
+- [Limites e desempenho](docs/limites-e-desempenho.md)
+- [Homologação temporal](docs/homologacao-temporal.md)
+- [Verificação documental](docs/verificacao-documental.md)
+- [Refinamento visual](docs/refinamento-visual.md)
+- [Preparação de publicação](docs/publicacao.md)
+
+## Publicação
+
+Build estático em dist. Eurobase Free previsto, condicionado a custo zero, domínio, documentos jurídicos aprovados, DPA/fluxos aplicáveis, CI e autorização. Indexação bloqueada até a homologação. Nenhum dado real deve ser incluído no repositório. Código e marca originais reservados; licenças de terceiros preservadas nos avisos do build.
