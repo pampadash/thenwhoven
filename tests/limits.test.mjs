@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRecord,createRevision,encodeRecord,parseRecord} from '../src/manifest.mjs';
+import {sha256} from '../src/core.mjs';
+import {checkCapacity,recordGroups,hasChildren,LOCAL_PAYLOAD_LIMIT} from '../src/limits.mjs';
+const d={name:'Teste',professionalName:'',documentType:'',document:'',contact:'',location:'',relation:''},o={title:'Projeto',category:'',description:'',statement:'',text:'Texto'};
+const stored=async m=>{const b=encodeRecord(m);return {id:m.id,manifest:new TextDecoder().decode(b),sha256:await sha256(b),title:m.object.title,createdAt:m.declaredAt}};
+test('aceita 10 grupos e recusa o décimo primeiro',async()=>{const a=[];for(let i=0;i<11;i++)a.push(await stored(createRecord(d,o,[])));assert.equal(checkCapacity(a.slice(0,10)).groups,10);assert.throws(()=>checkCapacity(a),/10 grupos/);});
+test('limita grupo a 10 versões incluindo primeira e ramos',async()=>{const root=await stored(createRecord(d,o,[])),a=[root];for(let i=0;i<10;i++)a.push(await stored(await createRevision(new TextEncoder().encode(root.manifest),d,o,[])));assert.equal(checkCapacity(a.slice(0,10)).versions,10);assert.throws(()=>checkCapacity(a),/10 versões/);assert.equal(hasChildren(a,root.id),true);assert.equal(recordGroups(a.slice(1)).members.size,1);});
+test('recusa vínculo conflitante com anterior presente',async()=>{const root=await stored(createRecord(d,o,[])),b=await stored(await createRevision(new TextEncoder().encode(root.manifest),d,o,[]));assert.throws(()=>checkCapacity([{...root,sha256:'0'.repeat(64)},b]),/divergente/);});
+test('limita orçamento de armazenamento sem modificar registros',async()=>{const a=await stored(createRecord(d,o,[]));assert.throws(()=>checkCapacity([{...a,padding:'x'.repeat(LOCAL_PAYLOAD_LIMIT)}]),/Capacidade local/);assert.equal(checkCapacity([a]).versions,1);});

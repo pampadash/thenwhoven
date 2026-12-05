@@ -33,3 +33,5 @@
 - Cenografia temporal própria e alternância de lados da marca nas cenas V11.
 
 - Completa configurações, guia, verificação avulsa, vínculos de revisão, detalhes e modalidade de pasta/projeto.
+
+- Limites de gestão local 10/10, paginação, capacidade transacional e otimizações de renderização e hash.

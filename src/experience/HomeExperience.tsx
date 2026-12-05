@@ -16,22 +16,23 @@ export function HomeExperience({onCreate,onHistory,onVerify,active}:{onCreate:()
   const el=ref.current,viewport=stage.current;if(!el||!viewport)return
   const layers=Array.from(el.querySelectorAll<HTMLElement>('[data-tw-chapter]'))
   const pointer=matchMedia('(hover:hover) and (pointer:fine) and (min-width:960px)')
-  let pending=0,pointerFrame=0,displayed=0,target=0,departure=0,lastTime=0,lastChapter=-1,px=0,py=0
+  let pending=0,pointerFrame=0,displayed=0,target=0,departure=0,lastTime=0,lastChapter=-1,px=0,py=0,visible=true,measure=0,lastFrame=''
   const apply=(p:number)=>{
-   const f=heroFrame(p,departure),s=el.style
+   const f=heroFrame(p,departure),s=el.style,key=p.toFixed(4)+':'+departure.toFixed(4);if(key===lastFrame)return;lastFrame=key
    const values:Record<string,number>={progress:f.p,'mark-side':f.side,'mark-down':f.down,'mark-scale':f.scale,'mark-rotation':f.rotation,'mark-tilt':f.tilt,'mark-depth':f.depth,'stage-exit':f.exit,'frame-alpha':f.frame,'chart-draw':f.draw}
    f.opacity.forEach((a,i)=>{values['alpha-'+i]=a;values['y-'+i]=f.y[i];values['blur-'+i]=4*(1-a)})
    Object.entries(values).forEach(([k,v])=>s.setProperty('--tw-'+k,v.toFixed(4)))
    if(lastChapter!==f.chapter){layers.forEach((layer,i)=>{layer.inert=i!==f.chapter;layer.setAttribute('aria-hidden',String(i!==f.chapter))});el.dataset.chapter=String(f.chapter+1);lastChapter=f.chapter}
   }
   const tick=(now:number)=>{pending=0;displayed=approach(displayed,target,now-lastTime);lastTime=now;apply(displayed);if(displayed!==target)pending=requestAnimationFrame(tick);else el.dataset.animating='false'}
-  const schedule=()=>{if(reduced)return;const b=el.getBoundingClientRect(),h=viewport.getBoundingClientRect().height;target=storyProgress(b.top, b.height,h);departure=clamp((h-b.bottom)/Math.max(1,h));el.dataset.animating='true';if(!pending){lastTime=performance.now();pending=requestAnimationFrame(tick)}}
-  const onPointer=(e:PointerEvent)=>{if(reduced||!pointer.matches)return;px=(e.clientX/Math.max(1,innerWidth)-.5)*26;py=(e.clientY/Math.max(1,innerHeight)-.5)*18;if(!pointerFrame)pointerFrame=requestAnimationFrame(()=>{pointerFrame=0;el.style.setProperty('--tw-pointer-x',px+'px');el.style.setProperty('--tw-pointer-y',py+'px')})}
+  const schedule=()=>{if(reduced||document.hidden||measure)return;measure=requestAnimationFrame(()=>{measure=0;const b=el.getBoundingClientRect(),h=viewport.getBoundingClientRect().height;target=storyProgress(b.top,b.height,h);departure=clamp((h-b.bottom)/Math.max(1,h));visible=b.bottom>0&&b.top<innerHeight;if(!visible){if(pending)cancelAnimationFrame(pending);pending=0;displayed=target;apply(displayed);el.dataset.animating='false';return;}el.dataset.animating='true';if(!pending){lastTime=performance.now();pending=requestAnimationFrame(tick)}})}
+  const onPointer=(e:PointerEvent)=>{if(reduced||!visible||document.hidden||!pointer.matches)return;px=(e.clientX/Math.max(1,innerWidth)-.5)*26;py=(e.clientY/Math.max(1,innerHeight)-.5)*18;if(!pointerFrame)pointerFrame=requestAnimationFrame(()=>{pointerFrame=0;el.style.setProperty('--tw-pointer-x',px+'px');el.style.setProperty('--tw-pointer-y',py+'px')})}
   el.style.setProperty('--tw-pointer-x','0px');el.style.setProperty('--tw-pointer-y','0px')
   apply(0);el.dataset.animating='false';if(!reduced)schedule()
   addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});addEventListener('pointermove',onPointer,{passive:true})
+  const visibility=()=>{if(document.hidden){if(pending)cancelAnimationFrame(pending);if(measure)cancelAnimationFrame(measure);if(pointerFrame)cancelAnimationFrame(pointerFrame);pending=measure=pointerFrame=0;el.dataset.animating='false'}else schedule()};document.addEventListener('visibilitychange',visibility);
   const observer=typeof ResizeObserver==='function'?new ResizeObserver(schedule):undefined;observer?.observe(viewport)
-  return()=>{removeEventListener('scroll',schedule);removeEventListener('resize',schedule);removeEventListener('pointermove',onPointer);observer?.disconnect();if(pending)cancelAnimationFrame(pending);if(pointerFrame)cancelAnimationFrame(pointerFrame)}
+  return()=>{removeEventListener('scroll',schedule);removeEventListener('resize',schedule);removeEventListener('pointermove',onPointer);observer?.disconnect();document.removeEventListener('visibilitychange',visibility);if(measure)cancelAnimationFrame(measure);if(pending)cancelAnimationFrame(pending);if(pointerFrame)cancelAnimationFrame(pointerFrame)}
  },[reduced])
  const toggleMotion=()=>{const next=!optIn;try{if(next)sessionStorage.setItem('thenwhoven:full-motion-consent','yes');else sessionStorage.removeItem('thenwhoven:full-motion-consent')}catch{}setOptIn(next)}
  const skip=()=>bridge.current?.scrollIntoView({behavior:'instant',block:'start'})

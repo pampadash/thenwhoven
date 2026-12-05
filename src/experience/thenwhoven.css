@@ -33,3 +33,5 @@ html[data-tw-route-motion=native] .tw-inner-main>.eyebrow{view-transition-name:t
 @media(forced-colors:active){.tw-time-field,.tw-fingerprint{display:none}}
 
 .tw-mode-switch{display:flex;gap:6px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:6px;background:var(--surface);width:fit-content}.tw-mode-switch button[aria-pressed=true]{background:var(--hover);border-color:var(--ink)}.tw-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}.tw-detail-grid dt{font-size:11px;color:var(--muted);font-weight:650}.tw-detail-grid dd{margin:4px 0;font-size:13px;overflow-wrap:anywhere}.tw-evidence-entry{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.tw-evidence-entry p{margin:5px 0}.tw-check{display:flex;align-items:center;gap:8px}.tw-check input{width:18px;min-height:18px}.tw-chrome .tw-nav-links{max-width:100%}@media(max-width:540px){.tw-detail-grid{grid-template-columns:1fr}.tw-mode-switch{width:100%}.tw-mode-switch button{flex:1 1 auto}}
+
+.tw-record-management{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.tw-record-management button:last-child{color:var(--muted)}
