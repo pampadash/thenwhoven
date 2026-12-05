@@ -1,0 +1,50 @@
+name: Validação experimental
+on:
+  push:
+    branches: [main, 'feat/**', 'fix/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run validate
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run test:browser
+      - name: Validar build de release com origem fictícia reservada
+        env:
+          THENWHOVEN_RELEASE: '1'
+          THENWHOVEN_PUBLIC_ORIGIN: https://thenwhoven.example.invalid
+        run: npm run build:release
+      - name: Diagnóstico externo FreeTSA (somente fixture sintética)
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[probe-freetsa]') }}
+        continue-on-error: true
+        timeout-minutes: 3
+        run: npm run probe:freetsa
+      - name: Diagnóstico de dependências
+        if: always()
+        run: npm audit --json > npm-audit.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostico-validacao
+          path: |
+            package-lock.json
+            npm-audit.json
+            test-results/
+            diagnostico-temporal/
+          retention-days: 3
+          if-no-files-found: warn

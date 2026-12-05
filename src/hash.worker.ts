@@ -1,0 +1,2 @@
+import {hashBlob} from './file-hash.mjs';
+self.onmessage=async(event:MessageEvent<Blob>)=>{try{let last=-Infinity;const hash=await hashBlob(event.data,(done:number,total:number)=>{const now=performance.now();if(done===total||now-last>=120){last=now;self.postMessage({type:'progress',done,total});}});self.postMessage({type:'done',hash});}catch(e){self.postMessage({type:'error',message:e instanceof Error?e.message:String(e)});}};

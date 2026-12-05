@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+coverage/
+*.log
+
+/public/brand/fonts/
+/test-results/
+/playwright-report/
+/diagnostico-temporal/
+/npm-audit.json

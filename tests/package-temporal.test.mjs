@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {zipSync} from 'fflate';
+import {readStoredZip,inspectPackage} from '../src/package-reader.mjs';
+import {makeTimestampQuery,inspectOtsHeader,requestFreeTsa,TSA_URL} from '../src/temporal.mjs';
+import {createRecord,encodeRecord} from '../src/manifest.mjs';
+import {sha256} from '../src/core.mjs';
+const enc=new TextEncoder(),hex=b=>Buffer.from(b).toString('hex');
+const d={name:'Teste',professionalName:'',documentType:'',document:'',contact:'',location:'',relation:''},o={title:'Teste',category:'',description:'',statement:'',text:'texto'};
+test('lê ZIP STORE sem descompactar',()=>{const z=zipSync({'a.txt':enc.encode('abc')},{level:0});assert.equal(new TextDecoder().decode(readStoredZip(z).get('a.txt')),'abc');});
+test('recusa ZIP comprimido, caminho perigoso e CRC divergente',()=>{assert.throws(()=>readStoredZip(zipSync({'a.txt':enc.encode('abc'.repeat(100))},{level:6})));assert.throws(()=>readStoredZip(zipSync({'../a.txt':enc.encode('abc')},{level:0})));const z=zipSync({'a.txt':enc.encode('abc')},{level:0});z[35]^=1;assert.throws(()=>readStoredZip(z));});
+test('recusa ZIP truncado e manifesto ausente',async()=>{const z=zipSync({'a.txt':enc.encode('abc')},{level:0});assert.throws(()=>readStoredZip(z.subarray(0,z.length-1)));await assert.rejects(inspectPackage(z));});
+test('analisa conteúdo e original sem autenticar PDF',async()=>{const a=enc.encode('a'),m=encodeRecord(createRecord(d,o,[{path:'a.txt',size:1,type:'',sha256:await sha256(a),description:''}]));const r=await inspectPackage(zipSync({'manifesto.json':m,'evidencias/a.txt':a,'certificado.pdf':enc.encode('%PDF-falso')},{level:0}));assert.equal(r.results[0].status,'correspondente');assert.equal(r.temporalStatus,'nao-verificado');assert.ok(r.inventory.find(x=>x.name==='certificado.pdf').state.includes('não verificado'));});
+test('DER SHA-256 RFC3161 contém imprint, nonce positivo e certReq',()=>{const h='ab'.repeat(32),q=makeTimestampQuery(h,new Uint8Array(16).fill(0x80));assert.equal(hex(q),'304c0201013031300d060960864801650304020105000420'+h+'021100'+'80'.repeat(16)+'0101ff');assert.throws(()=>makeTimestampQuery('inválido'));});
+test('OTS compara apenas digest do cabeçalho, nunca valida atestação',()=>{const prefix='004f70656e54696d657374616d7073000050726f6f6600bf89e2e884e892940108',h='ab'.repeat(32),b=new Uint8Array(Buffer.from(prefix+h+'00','hex'));assert.deepEqual(inspectOtsHeader(b,h),{digestMatches:true,status:'nao-verificado'});assert.equal(inspectOtsHeader(b,'cd'.repeat(32)).digestMatches,false);assert.throws(()=>inspectOtsHeader(new Uint8Array(4),h));});
+test('resposta FreeTSA simulada permanece não verificada',async()=>{const q=makeTimestampQuery('ab'.repeat(32)),r=await requestFreeTsa(q,async(url,options)=>{assert.equal(url,TSA_URL);assert.equal(options.credentials,'omit');assert.equal(options.redirect,'error');assert.deepEqual(options.body,q);return new Response(Uint8Array.of(0x30,0),{headers:{'content-type':'application/timestamp-reply'}});});assert.equal(r.status,'resposta-recebida-nao-verificada');});

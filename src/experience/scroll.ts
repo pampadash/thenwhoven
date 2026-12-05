@@ -1,0 +1,9 @@
+import {useEffect} from 'react';
+export function useScrollPreference(smooth:boolean,home:boolean){
+ useEffect(()=>{const mq=matchMedia('(prefers-reduced-motion: reduce)'),desktop=matchMedia('(pointer:fine) and (min-width:960px)');let cleanup:(()=>void)|undefined,epoch=0;
+ const update=()=>{const generation=++epoch;cleanup?.();cleanup=undefined;delete document.documentElement.dataset.smooth;if(!smooth||!home||mq.matches||!desktop.matches)return;
+ void import('lenis').then(({default:Lenis})=>{if(generation!==epoch)return;const lenis=new Lenis({duration:.82,smoothWheel:true,wheelMultiplier:.86});document.documentElement.dataset.smooth='yes';let raf=0;const loop=(t:number)=>{lenis.raf(t);raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);cleanup=()=>{cancelAnimationFrame(raf);lenis.destroy();delete document.documentElement.dataset.smooth}}).catch(()=>{});
+ };update();mq.addEventListener('change',update);desktop.addEventListener('change',update);return()=>{epoch++;cleanup?.();mq.removeEventListener('change',update);desktop.removeEventListener('change',update)};
+ },[smooth,home]);
+}
+export function useSectionArrival(page:string){useEffect(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;const main=document.querySelector('main');if(!main)return;const observed=new Set<Element>();const observer=new IntersectionObserver(items=>{for(const item of items)if(item.isIntersecting){item.target.classList.add('tw-arrived');observer.unobserve(item.target)}},{threshold:.07,rootMargin:'0px 0px -22px 0px'});const scan=()=>{for(const el of main.querySelectorAll('.tw-bridge,.tw-home-cards section,fieldset,article')){if(observed.has(el)||observed.size>=96)continue;observed.add(el);observer.observe(el)}};const mutations=new MutationObserver(scan);mutations.observe(main,{childList:true,subtree:true});scan();return()=>{observer.disconnect();mutations.disconnect()};},[page]);}

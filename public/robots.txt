@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Ambiente de desenvolvimento; liberar apenas após homologação.
