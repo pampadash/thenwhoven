@@ -6,11 +6,11 @@ import {parseRecord} from './manifest.mjs';
 import {sha256,MAX_BUFFER_BYTES} from './core.mjs';
 import {PACKAGE_LIMIT,readStoredZip} from './package-reader.mjs';
 const enc=new TextEncoder();
-export async function renderCertificate(record){
+export async function renderCertificate(record,context={packaged:false}){
  const [pdfModule,fontModule]=await Promise.all([import('pdfmake/build/pdfmake.js'),import('pdfmake/build/vfs_fonts.js')]);
  const pdf=pdfModule.default??pdfModule,fonts=fontModule.default??fontModule;
  pdf.addVirtualFileSystem(fonts);
- const definition=await certificateDefinition(record,symbol);
+ const definition=await certificateDefinition(record,symbol,new Date().toISOString(),context);
  return new Uint8Array(await pdf.createPdf(definition).getBuffer());
 }
 export async function createPackage(record,originals=[]){
@@ -24,7 +24,7 @@ export async function createPackage(record,originals=[]){
   seen.add(path);total+=file.size;if(total>PACKAGE_LIMIT-8*1024*1024)throw new Error('Originais excedem limite experimental do pacote.');
   const bytes=new Uint8Array(await file.arrayBuffer());if(await sha256(bytes)!==e.sha256)throw new Error('Hash do original diverge: '+path);archive['evidencias/'+path]=bytes;
  }
- const pdf=await renderCertificate(r),{zipSync}=await import('fflate');
+ const pdf=await renderCertificate(r,{packaged:true}),{zipSync}=await import('fflate');
  archive['certificado.pdf']=pdf;archive['manifesto.json']=enc.encode(r.manifest);
  archive['LEIA-ME.txt']=enc.encode('THENWHOVEN — pacote experimental.\nPreserve os bytes de manifesto.json.\nNenhuma prova temporal independente foi validada.\nAnexos temporais, quando presentes, não representam validação.\n'+(originals.length?'Originais incluídos e comparados com o manifesto.':'Arquivos originais não incluídos.')+'\nO PDF não autentica autoria nem todos os seus próprios bytes.\n');
  for(const a of r.artifacts??[])archive[proofPath(a)]=artifactBytes(a);

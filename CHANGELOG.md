@@ -45,3 +45,5 @@
 - Orçamento de carregamento inicial, teste de módulos sob demanda e artefatos de homologação documental.
 
 - Revisão dos campos de certificação, preenchimento condicional, descrições por evidência, validação prévia e ampliação da conferência documental.
+
+- Alinha referências de arquivos e informações temporais no PDF ao tipo de exportação e ao modelo personalizado.
