@@ -6,3 +6,6 @@
 .og-preview{filter:none!important} .share-current{margin:12px 0}
 
 @font-face{font-family:'Inter Variable';src:url('/brand/fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}@font-face{font-family:Anton;src:url('/brand/fonts/anton.woff2') format('woff2');font-weight:400;font-display:swap}:root{font-family:'Inter Variable',Inter,system-ui,sans-serif}header .brand,footer>strong{font-family:Anton,'Inter Variable',sans-serif;font-weight:400;letter-spacing:.045em;font-size:21px}header nav{background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(18px)}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Marca de duas linhas e chrome V11 conforme WHEEKFLOW. */
+header .brand{gap:8px}header .brand img{width:29px;height:35px;object-fit:contain}.tw-brand-type{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;line-height:1}.tw-brand-type strong{font:750 14px/1.06 'Inter Variable',Inter,system-ui,sans-serif;letter-spacing:.055em;color:var(--ink);white-space:nowrap}.tw-brand-type small{font:600 8px/1.3 'Inter Variable',Inter,system-ui,sans-serif;letter-spacing:.23em;color:var(--muted)}header nav{border-radius:17px;backdrop-filter:blur(18px) saturate(1.12)}@media(max-width:480px){.tw-brand-type strong{font-size:12px}.tw-brand-type small{font-size:7px}}

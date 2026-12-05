@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {mkdir} from 'node:fs/promises';
 test('captura visual desktop e mobile em ambos os temas',async({page})=>{
  await mkdir('test-results/visual',{recursive:true});
- await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');await expect(page.getByRole('button',{name:'THENWHOVEN ANTERIORIDADE — início'})).toBeVisible();
  for(const [name,width,height] of [['desktop',1366,768],['mobile',390,844]]){
   await page.setViewportSize({width,height});
   for(const theme of ['light','dark']){

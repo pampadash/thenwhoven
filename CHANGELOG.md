@@ -25,3 +25,5 @@
 - Diagnóstico explícito de interoperabilidade FreeTSA com fixture sintética, certificados conferidos e verificação independente OpenSSL.
 
 - Refinamento visual monocromático, tipografia local, hero editorial animada, responsividade e capturas de homologação.
+
+- Reutiliza estrutura V11 de narrativa em quatro cenas, navegação persistente, transições e assinatura THENWHOVEN / ANTERIORIDADE.
